@@ -1,0 +1,3390 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Одіссея — новий український переклад</title>
+<meta name="description" content="Новий український переклад «Одіссеї» Гомера з давньогрецького оригіналу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sea:#1a2733;
+    --sea-deep:#131d27;
+    --ink:#28221a;
+    --papyrus:#f1e9d6;
+    --papyrus-dim:#e7dcc3;
+    --gold:#c69a3f;
+    --clay:#9c5b3f;
+    --mist:#ece4d2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    font-family:'Alegreya', Georgia, serif;
+    background:var(--papyrus);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  a{color:var(--clay)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  .hero{
+    background:linear-gradient(180deg, var(--sea) 0%, var(--sea-deep) 100%);
+    color:var(--mist);
+    text-align:center;
+    padding:5.5rem 1.5rem 4.5rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .greek-epigraph{
+    font-style:italic;
+    color:var(--gold);
+    letter-spacing:.06em;
+    font-size:1.05rem;
+    opacity:.9;
+  }
+  .hero h1{
+    font-family:'Forum', serif;
+    font-weight:400;
+    font-size:clamp(3.2rem, 10vw, 6.5rem);
+    letter-spacing:.12em;
+    margin:.4rem 0 .2rem;
+    color:var(--mist);
+  }
+  .hero .subtitle{
+    font-family:'Alegreya Sans', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.28em;
+    font-size:.85rem;
+    color:var(--gold);
+    margin-top:.6rem;
+  }
+  .hero .authors{
+    font-family:'Alegreya Sans', sans-serif;
+    font-size:.95rem;
+    letter-spacing:.06em;
+    color:var(--gold);
+    margin-top:1.6rem;
+  }
+  .hero .authors strong{font-weight:500}
+  .hero::after{
+    content:"";
+    position:absolute;left:0;right:0;bottom:-1px;height:22px;
+    background:
+      radial-gradient(circle at 12px -6px, transparent 14px, var(--papyrus) 15px);
+    background-size:24px 22px;
+    background-repeat:repeat-x;
+  }
+
+  .meander{
+    height:14px;
+    max-width:16rem;
+    margin:0 auto;
+    background:
+      repeating-linear-gradient(90deg,
+        var(--gold) 0 2px, transparent 2px 8px,
+        var(--gold) 8px 10px, transparent 10px 16px);
+    border-top:2px solid var(--gold);
+    border-bottom:2px solid var(--gold);
+    opacity:.75;
+  }
+
+  main{max-width:44rem;margin:0 auto;padding:3.5rem 1.5rem 4rem}
+  .book-label{
+    font-family:'Alegreya Sans', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.24em;
+    font-size:.8rem;
+    color:var(--clay);
+    text-align:center;
+  }
+  h2{
+    font-family:'Forum', serif;
+    font-weight:400;
+    font-size:2rem;
+    text-align:center;
+    letter-spacing:.05em;
+    margin:.4rem 0 .3rem;
+  }
+  section + section h2{margin-top:3.2rem}
+  .lines-range{
+    text-align:center;
+    font-style:italic;
+    color:#6e6350;
+    margin-bottom:1.8rem;
+  }
+
+  .toggle-wrap{text-align:center;margin:1.6rem 0 2.4rem}
+  .toggle{
+    font-family:'Alegreya Sans', sans-serif;
+    font-size:.9rem;
+    letter-spacing:.08em;
+    background:transparent;
+    color:var(--clay);
+    border:1.5px solid var(--clay);
+    border-radius:2rem;
+    padding:.55rem 1.4rem;
+    cursor:pointer;
+    transition:background .2s, color .2s;
+  }
+  .toggle:hover{background:var(--clay);color:var(--papyrus)}
+  .toggle[aria-pressed="true"]{background:var(--clay);color:var(--papyrus)}
+
+  .poem{
+    font-size:1.18rem;
+    line-height:1.85;
+  }
+  .verse{
+    display:grid;
+    grid-template-columns:1fr 2.6rem;
+    column-gap:.8rem;
+    align-items:baseline;
+  }
+  .verse .ua{grid-column:1}
+  .verse .num{
+    grid-column:2;
+    font-family:'Alegreya Sans', sans-serif;
+    font-size:.75rem;
+    color:#a3947a;
+    text-align:left;
+    user-select:none;
+  }
+  .verse .gr{
+    grid-column:1 / -1;
+    font-style:italic;
+    color:#7d6f57;
+    font-size:1rem;
+    line-height:1.5;
+    padding:.1rem 0 .55rem 1.2rem;
+    border-left:2px solid var(--papyrus-dim);
+    display:none;
+  }
+  .show-greek .gr{display:block}
+  .stanza-break{height:1.1rem}
+  .drop::first-letter{
+    font-family:'Forum', serif;
+    font-size:3.4em;
+    float:left;
+    line-height:.85;
+    padding:.04em .12em 0 0;
+    color:var(--clay);
+  }
+
+  .coming{
+    margin-top:3rem;
+    text-align:center;
+    font-style:italic;
+    color:#6e6350;
+  }
+
+  .pagenav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.6rem;
+    padding:.55rem .9rem;
+    background:rgba(241,233,214,.96);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+  }
+  .pagenav.top{
+    position:sticky;
+    top:0;
+    z-index:10;
+    border-bottom:1px solid var(--papyrus-dim);
+  }
+  .pagenav.bottom{
+    border-top:1px solid var(--papyrus-dim);
+    margin-top:2rem;
+  }
+  .navarrow{
+    width:2.4rem;height:2.4rem;
+    border-radius:50%;
+    border:1.5px solid var(--clay);
+    background:transparent;
+    color:var(--clay);
+    font-size:1.05rem;
+    line-height:1;
+    cursor:pointer;
+    flex:0 0 auto;
+  }
+  .navarrow:hover{background:var(--clay);color:var(--papyrus)}
+  .navarrow:disabled{opacity:.35;cursor:default}
+  .navarrow:disabled:hover{background:transparent;color:var(--clay)}
+  .chapselect{
+    font-family:'Alegreya Sans', sans-serif;
+    font-size:.92rem;
+    color:var(--ink);
+    background:var(--papyrus);
+    border:1.5px solid var(--clay);
+    border-radius:2rem;
+    padding:.45rem 1rem;
+    max-width:15rem;
+    flex:1 1 auto;
+    -webkit-appearance:none;
+    appearance:none;
+    text-align:center;
+    cursor:pointer;
+  }
+  main section{scroll-margin-top:4.4rem}
+  .book-label.second{margin-top:3.8rem}
+
+  .fabs{
+    position:fixed;
+    right:.8rem;
+    bottom:1.1rem;
+    display:flex;
+    flex-direction:column;
+    gap:.5rem;
+    z-index:20;
+  }
+  .fab{
+    width:2.7rem;height:2.7rem;
+    border-radius:50%;
+    border:1.5px solid var(--clay);
+    background:rgba(241,233,214,.93);
+    color:var(--clay);
+    font-size:1.15rem;
+    line-height:1;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(40,34,26,.15);
+  }
+  .fab:hover{background:var(--clay);color:var(--papyrus)}
+
+  footer{
+    background:var(--sea-deep);
+    color:#9aa5ae;
+    text-align:center;
+    padding:2.2rem 1.5rem;
+    font-size:.9rem;
+  }
+  footer .fgreek{color:var(--gold);font-style:italic;margin-bottom:.4rem}
+
+  @media (max-width:520px){
+    main{padding:2.2rem .9rem 3rem}
+    .poem{font-size:1.04rem;line-height:1.75}
+    .verse{display:block;position:relative;padding-right:1.4rem}
+    .verse .ua{padding-left:1.15em;text-indent:-1.15em}
+    .verse .num{position:absolute;right:0;top:.25em}
+    .verse .gr{padding-left:1em;font-size:.9em}
+    .drop::first-letter{font-size:2.6em}
+  }
+
+  .hero-book{padding:3.2rem 1.5rem 3rem}
+  .hero-book h1{font-size:clamp(2.4rem, 8vw, 4rem);letter-spacing:.08em}
+  .crumbs{margin-bottom:.8rem}
+  .crumbs a{color:var(--gold);text-decoration:none;font-family:'Alegreya Sans',sans-serif;font-size:.9rem;letter-spacing:.06em}
+  .booknav{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;font-family:'Alegreya Sans',sans-serif}
+  .booknav a{text-decoration:none;border:1.5px solid var(--clay);border-radius:2rem;padding:.5rem 1.1rem;color:var(--clay)}
+  .booknav a:hover{background:var(--clay);color:var(--papyrus)}
+  .toc{list-style:none;max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+  .toc li{margin-bottom:.7rem}
+  .toc a, .toc .soon{
+    display:flex;align-items:baseline;gap:.9rem;
+    padding:1rem 1.2rem;border:1.5px solid var(--papyrus-dim);border-radius:.6rem;
+    text-decoration:none;color:var(--ink);
+  }
+  .toc a:hover{border-color:var(--clay);background:var(--papyrus-dim)}
+  .toc .n{font-family:'Forum',serif;font-size:1.5rem;color:var(--clay);min-width:2.2rem;text-align:right}
+  .toc .t{font-weight:500}
+  .toc .d{color:#6e6350;font-size:.95rem}
+  .toc .soon{opacity:.45}
+  .toc .soon .n{color:#a3947a}
+  .continue-wrap{text-align:center;margin:1.8rem 0 0}
+  .continue-wrap a{
+    display:none;font-family:'Alegreya Sans',sans-serif;
+    border:1.5px solid var(--gold);color:var(--gold);border-radius:2rem;
+    padding:.55rem 1.4rem;text-decoration:none;letter-spacing:.06em;
+  }
+  .continue-wrap a:hover{background:var(--gold);color:var(--sea-deep)}
+</style>
+</head>
+<body>
+
+<header class="hero hero-book">
+  <p class="crumbs"><a href="index.html">‹ Зміст</a></p>
+  <p class="greek-epigraph">ΟΔΥΣΣΕΙΑΣ ο</p>
+  <h1>Пісня п'ятнадцята</h1>
+  <p class="subtitle">Телемах вертається</p>
+</header>
+
+<nav class="pagenav top" aria-label="Розділи">
+  <button class="navarrow nav-prev" aria-label="Попередній розділ">←</button>
+  <select class="chapselect" aria-label="Перейти до розділу">
+    <option value="budyt">Афіна будить Телемаха</option>
+    <option value="proshchannia15">Прощання з Менелаєм</option>
+    <option value="peplos">Пеплос Єлени</option>
+    <option value="orel">Орел із гускою</option>
+    <option value="obkhid_pilosa">Обхід Пілоса</option>
+    <option value="feoklimen">Теоклімен</option>
+    <option value="na_bort">На борт</option>
+    <option value="do_mista">Піду до міста</option>
+    <option value="laert_antikleia">Лаерт і Антіклея</option>
+    <option value="syriia">Острів Сирія</option>
+    <option value="vykradennia">Викрадення</option>
+    <option value="vysadka">Висадка</option>
+    <option value="yastrub">Яструб із голубом</option>
+  </select>
+  <button class="navarrow nav-next" aria-label="Наступний розділ">→</button>
+</nav>
+
+<main id="content">
+  <div class="toggle-wrap">
+    <button class="toggle" id="grToggle" aria-pressed="false">Показати оригінал</button>
+  </div>
+
+  <section id="budyt">
+    <h2>Афіна будить Телемаха</h2>
+    <p class="lines-range">рядки 1–42</p>
+    <div class="poem">
+      <div class="verse">
+        <p class="ua drop">А Паллада Афіна до Лакедемона просторого</p>
+        <p class="num"></p>
+        <p class="gr">ἡ δ᾽ εἰς εὐρύχορον Λακεδαίμονα Παλλὰς Ἀθήνη</p>
+      </div>
+      <div class="verse">
+        <p class="ua">пішла — щоб великосердого Одіссея світлому синові</p>
+        <p class="num"></p>
+        <p class="gr">ᾤχετ᾽, Ὀδυσσῆος μεγαθύμου φαίδιμον υἱὸν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">про повернення нагадати і спонукати вертатись.</p>
+        <p class="num"></p>
+        <p class="gr">νόστου ὑπομνήσουσα καὶ ὀτρυνέουσα νέεσθαι.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Знайшла вона Телемаха і Несторового світлого сина,</p>
+        <p class="num"></p>
+        <p class="gr">εὗρε δὲ Τηλέμαχον καὶ Νέστορος ἀγλαὸν υἱὸν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">що спали в передсінку Менелая преславного;</p>
+        <p class="num">5</p>
+        <p class="gr">εὕδοντ᾽ ἐν προδόμῳ Μενελάου κυδαλίμοιο,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Несторід був м'яким сном приборканий,</p>
+        <p class="num"></p>
+        <p class="gr">ἦ τοι Νεστορίδην μαλακῷ δεδμημένον ὕπνῳ·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а Телемаха солодкий сон не тримав: у душі</p>
+        <p class="num"></p>
+        <p class="gr">Τηλέμαχον δ᾽ οὐχ ὕπνος ἔχε γλυκύς, ἀλλ᾽ ἐνὶ θυμῷ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">крізь ніч амброзійну турботи про батька його будили.</p>
+        <p class="num"></p>
+        <p class="gr">νύκτα δι᾽ ἀμβροσίην μελεδήματα πατρὸς ἔγειρεν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Ставши близько, промовила ясноока Афіна:</p>
+        <p class="num"></p>
+        <p class="gr">ἀγχοῦ δ᾽ ἱσταμένη προσέφη γλαυκῶπις Ἀθήνη·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Телемаху! Негоже вже тобі далеко від дому блукати,</p>
+        <p class="num">10</p>
+        <p class="gr">«Τηλέμαχ᾽, οὐκέτι καλὰ δόμων ἄπο τῆλ᾽ ἀλάλησαι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">маєток покинувши і мужів у своєму домі</p>
+        <p class="num"></p>
+        <p class="gr">κτήματά τε προλιπὼν ἄνδρας τ᾽ ἐν σοῖσι δόμοισιν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">таких зухвалих: щоб вони не поїли все</p>
+        <p class="num"></p>
+        <p class="gr">οὕτω ὑπερφιάλους· μή τοι κατὰ πάντα φάγωσι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">добро, поділивши, і ти б даремну дорогу пройшов.</p>
+        <p class="num"></p>
+        <p class="gr">κτήματα δασσάμενοι, σὺ δὲ τηϋσίην ὁδὸν ἔλθῃς.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Тож мерщій спонукай Менелая, славного в бою,</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλ᾽ ὄτρυνε τάχιστα βοὴν ἀγαθὸν Μενέλαον</p>
+      </div>
+      <div class="verse">
+        <p class="ua">виряджати тебе — щоб іще вдома бездоганну матір застав.</p>
+        <p class="num">15</p>
+        <p class="gr">πεμπέμεν, ὄφρ᾽ ἔτι οἴκοι ἀμύμονα μητέρα τέτμῃς.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Уже-бо і батько, і брати велять їй</p>
+        <p class="num"></p>
+        <p class="gr">ἤδη γάρ ῥα πατήρ τε κασίγνητοί τε κέλονται</p>
+      </div>
+      <div class="verse">
+        <p class="ua">за Еврімаха вийти: він-бо перевершує всіх</p>
+        <p class="num"></p>
+        <p class="gr">Εὐρυμάχῳ γήμασθαι· ὁ γὰρ περιβάλλει ἅπαντας</p>
+      </div>
+      <div class="verse">
+        <p class="ua">женихів дарами і весільний викуп примножив.</p>
+        <p class="num"></p>
+        <p class="gr">μνηστῆρας δώροισι καὶ ἐξώφελλεν ἔεδνα·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Щоб часом проти волі твоєї з дому добра не винесли!</p>
+        <p class="num"></p>
+        <p class="gr">μή νύ τι σεῦ ἀέκητι δόμων ἐκ κτῆμα φέρηται.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Знаєш-бо, який дух у грудях жінки:</p>
+        <p class="num">20</p>
+        <p class="gr">οἶσθα γὰρ οἷος θυμὸς ἐνὶ στήθεσσι γυναικός·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">того дім хоче примножити, хто з нею одружиться,</p>
+        <p class="num"></p>
+        <p class="gr">κείνου βούλεται οἶκον ὀφέλλειν ὅς κεν ὀπυίῃ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а про давніших дітей і про звінчаного любого</p>
+        <p class="num"></p>
+        <p class="gr">παίδων δὲ προτέρων καὶ κουριδίοιο φίλοιο</p>
+      </div>
+      <div class="verse">
+        <p class="ua">мужа, що вмер, уже не згадує й не питає.</p>
+        <p class="num"></p>
+        <p class="gr">οὐκέτι μέμνηται τεθνηκότος οὐδὲ μεταλλᾷ.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Але ти, прийшовши, сам усе доручи</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλὰ σύ γ᾽ ἐλθὼν αὐτὸς ἐπιτρέψειας ἕκαστα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тій зі служниць, яка тобі найкращою здається,</p>
+        <p class="num">25</p>
+        <p class="gr">δμῳάων ἥ τίς τοι ἀρίστη φαίνεται εἶναι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">аж поки боги тобі славну дружину являть.</p>
+        <p class="num"></p>
+        <p class="gr">εἰς ὅ κέ τοι φήνωσι θεοὶ κυδρὴν παράκοιτιν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А інше слово тобі скажу, ти ж у серці збережи:</p>
+        <p class="num"></p>
+        <p class="gr">ἄλλο δέ τοί τι ἔπος ἐρέω, σὺ δὲ σύνθεο θυμῷ.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">женихів найкращі навмисне на тебе чатують</p>
+        <p class="num"></p>
+        <p class="gr">μνηστήρων σ᾽ ἐπιτηδὲς ἀριστῆες λοχόωσιν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">у протоці між Ітакою і Самом кам'янистим,</p>
+        <p class="num"></p>
+        <p class="gr">ἐν πορθμῷ Ἰθάκης τε Σάμοιό τε παιπαλοέσσης,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">прагнучи вбити, перш ніж у рідну землю прибудеш.</p>
+        <p class="num">30</p>
+        <p class="gr">ἱέμενοι κτεῖναι, πρὶν πατρίδα γαῖαν ἱκέσθαι.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Та не думаю я цього: раніше земля декого прикриє</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλὰ τά γ᾽ οὐκ ὀΐω· πρὶν καί τινα γαῖα καθέξει</p>
+      </div>
+      <div class="verse">
+        <p class="ua">із женихів, що добро твоє поїдають.</p>
+        <p class="num"></p>
+        <p class="gr">ἀνδρῶν μνηστήρων, οἵ τοι βίοτον κατέδουσιν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Але далеко від островів тримай судно добротне</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλὰ ἑκὰς νήσων ἀπέχειν εὐεργέα νῆα,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і вночі так само пливи; а вітер попутний тобі вслід пошле</p>
+        <p class="num"></p>
+        <p class="gr">νυκτὶ δ᾽ ὁμῶς πλείειν· πέμψει δέ τοι οὖρον ὄπισθεν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">хтось із безсмертних, що тебе пильнує й береже.</p>
+        <p class="num">35</p>
+        <p class="gr">ἀθανάτων ὅς τίς σε φυλάσσει τε ῥύεταί τε.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А коли першого мису Ітаки досягнеш,</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὰρ ἐπὴν πρώτην ἀκτὴν Ἰθάκης ἀφίκηαι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">судно до міста відішли і всіх супутців,</p>
+        <p class="num"></p>
+        <p class="gr">νῆα μὲν ἐς πόλιν ὀτρῦναι καὶ πάντας ἑταίρους,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а сам найперше до свинопаса йди,</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὸς δὲ πρώτιστα συβώτην εἰσαφικέσθαι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">що свиней твоїх пильнує — і думки має до тебе прихильні.</p>
+        <p class="num"></p>
+        <p class="gr">ὅς τοι ὑῶν ἐπίουρος, ὁμῶς δέ τοι ἤπια οἶδεν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Там переночуй; а його пошли до міста</p>
+        <p class="num">40</p>
+        <p class="gr">ἔνθα δὲ νύκτ᾽ ἀέσαι· τὸν δ᾽ ὀτρῦναι πόλιν εἴσω</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вість сказати розважливій Пенелопі,</p>
+        <p class="num"></p>
+        <p class="gr">ἀγγελίην ἐρέοντα περίφρονι Πηνελοπείῃ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">що ти цілий і з Пілоса вернувся».</p>
+        <p class="num"></p>
+        <p class="gr">οὕνεκά οἱ σῶς ἐσσὶ καὶ ἐκ Πύλου εἰλήλουθας.»</p>
+      </div>
+    </div>
+  </section>
+  <section id="proshchannia15">
+    <h2>Прощання з Менелаєм</h2>
+    <p class="lines-range">рядки 43–91</p>
+    <div class="poem">
+      <div class="verse">
+        <p class="ua drop">Так промовивши, відійшла вона на високий Олімп.</p>
+        <p class="num"></p>
+        <p class="gr">ἡ μὲν ἄρ᾽ ὣς εἰποῦσ᾽ ἀπέβη πρὸς μακρὸν Ὄλυμπον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А він Несторіда із солодкого сну збудив,</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὰρ ὁ Νεστορίδην ἐξ ἡδέος ὕπνου ἔγειρεν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">ногою штовхнувши, і слово до нього промовив:</p>
+        <p class="num">45</p>
+        <p class="gr">λὰξ ποδὶ κινήσας, καί μιν πρὸς μῦθον ἔειπεν·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Прокинься, Несторіде Пейсістрате! Однокопитих коней</p>
+        <p class="num"></p>
+        <p class="gr">«ἔγρεο, Νεστορίδη Πεισίστρατε, μώνυχας ἵππους</p>
+      </div>
+      <div class="verse">
+        <p class="ua">запряжи в колісницю, щоб верстати нам дорогу».</p>
+        <p class="num"></p>
+        <p class="gr">ζεῦξον ὑφ᾽ ἅρματ᾽ ἄγων, ὄφρα πρήσσωμεν ὁδοῖο.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Йому ж Несторід Пейсістрат відповів:</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ αὖ Νεστορίδης Πεισίστρατος ἀντίον ηὔδα·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Телемаху! Ніяк не можна, хоч як ми в дорогу поспішаємо,</p>
+        <p class="num"></p>
+        <p class="gr">«Τηλέμαχ᾽, οὔ πως ἔστιν ἐπειγομένους περ ὁδοῖο</p>
+      </div>
+      <div class="verse">
+        <p class="ua">крізь ніч темну гнати; скоро ж бо буде зоря.</p>
+        <p class="num">50</p>
+        <p class="gr">νύκτα διὰ δνοφερὴν ἐλάαν· τάχα δ᾽ ἔσσεται ἠώς.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Але зачекай, поки дари, принісши, в колісницю покладе</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλὰ μέν᾽ εἰς ὅ κε δῶρα φέρων ἐπιδίφρια θήῃ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">герой Атрід, списом славний Менелай,</p>
+        <p class="num"></p>
+        <p class="gr">ἥρως Ἀτρείδης, δουρικλειτὸς Μενέλαος,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і, словами лагідними напутивши, відпустить.</p>
+        <p class="num"></p>
+        <p class="gr">καὶ μύθοις ἀγανοῖσι παραυδήσας ἀποπέμψῃ.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Гостя-бо повсякчас пам'ятає</p>
+        <p class="num"></p>
+        <p class="gr">τοῦ γάρ τε ξεῖνος μιμνήσκεται ἤματα πάντα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">мужа-гостинника, що приязнь виявив».</p>
+        <p class="num">55</p>
+        <p class="gr">ἀνδρὸς ξεινοδόκου, ὅς κεν φιλότητα παράσχῃ.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Так він сказав. І одразу прийшла злотопрестольна Зоря.</p>
+        <p class="num"></p>
+        <p class="gr">ὣς ἔφατ᾽, αὐτίκα δὲ χρυσόθρονος ἤλυθεν Ἠώς.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Близько до них підійшов Менелай, славний у бою,</p>
+        <p class="num"></p>
+        <p class="gr">ἀγχίμολον δέ σφ᾽ ἦλθε βοὴν ἀγαθὸς Μενέλαος,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">підвівшись із ложа від Єлени пишнокосої.</p>
+        <p class="num"></p>
+        <p class="gr">ἀνστὰς ἐξ εὐνῆς, Ἑλένης πάρα καλλικόμοιο.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А коли його помітив Одіссеїв любий син,</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ ὡς οὖν ἐνόησεν Ὀδυσσῆος φίλος υἱός,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">поспішно хітон сяйливий на тіло</p>
+        <p class="num">60</p>
+        <p class="gr">σπερχόμενός ῥα χιτῶνα περὶ χροῒ σιγαλόεντα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вдягнув і фарос великий на міцні плечі накинув,</p>
+        <p class="num"></p>
+        <p class="gr">δῦνεν, καὶ μέγα φᾶρος ἐπὶ στιβαροῖς βάλετ᾽ ὤμοις</p>
+      </div>
+      <div class="verse">
+        <p class="ua">герой, і вийшов надвір, і, ставши близько, промовив —</p>
+        <p class="num"></p>
+        <p class="gr">ἥρως, βῆ δὲ θύραζε, παριστάμενος δὲ προσηύδα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Телемах, любий син божистого Одіссея:</p>
+        <p class="num"></p>
+        <p class="gr">Τηλέμαχος, φίλος υἱὸς Ὀδυσσῆος θείοιο·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Атріде Менелаю, паростку Зевсів, проводирю люду!</p>
+        <p class="num"></p>
+        <p class="gr">«Ἀτρεΐδη Μενέλαε διοτρεφές, ὄρχαμε λαῶν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Виряди вже мене нині в рідну мою землю:</p>
+        <p class="num">65</p>
+        <p class="gr">ἤδη νῦν μ᾽ ἀπόπεμπε φίλην ἐς πατρίδα γαῖαν·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">уже-бо дух мій прагне додому дістатись».</p>
+        <p class="num"></p>
+        <p class="gr">ἤδη γάρ μοι θυμὸς ἐέλδεται οἴκαδ᾽ ἱκέσθαι.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Відповів йому Менелай, славний у бою:</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ ἠμείβετ᾽ ἔπειτα βοὴν ἀγαθὸς Μενέλαος·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Телемаху! Я тебе довго тут не тримаю,</p>
+        <p class="num"></p>
+        <p class="gr">«Τηλέμαχ᾽, οὔ τί σ᾽ ἐγώ γε πολὺν χρόνον ἐνθάδ᾽ ἐρύξω</p>
+      </div>
+      <div class="verse">
+        <p class="ua">коли ти прагнеш вернутись. Я й на іншого нарікаю</p>
+        <p class="num"></p>
+        <p class="gr">ἱέμενον νόστοιο· νεμεσσῶμαι δὲ καὶ ἄλλῳ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">мужа-гостинника, що надміру любить</p>
+        <p class="num">70</p>
+        <p class="gr">ἀνδρὶ ξεινοδόκῳ, ὅς κ᾽ ἔξοχα μὲν φιλέῃσιν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">або надміру ненавидить: краще-бо в усьому міра.</p>
+        <p class="num"></p>
+        <p class="gr">ἔξοχα δ᾽ ἐχθαίρῃσιν· ἀμείνω δ᾽ αἴσιμα πάντα.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Однаково лихо, коли гостя, що не хоче йти,</p>
+        <p class="num"></p>
+        <p class="gr">ἶσόν τοι κακόν ἐσθ᾽, ὅς τ᾽ οὐκ ἐθέλοντα νέεσθαι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">виряджають, і коли того, хто поспішає, тримають.</p>
+        <p class="num"></p>
+        <p class="gr">ξεῖνον ἐποτρύνει καὶ ὃς ἐσσύμενον κατερύκει.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Треба гостя, поки він тут, любити, а як хоче — виряджати.</p>
+        <p class="num"></p>
+        <p class="gr">χρὴ ξεῖνον παρεόντα φιλεῖν, ἐθέλοντα δὲ πέμπειν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Але зачекай, поки дари прекрасні в колісницю покладу,</p>
+        <p class="num">75</p>
+        <p class="gr">ἀλλὰ μέν᾽ εἰς ὅ κε δῶρα φέρων ἐπιδίφρια θείω</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а ти на власні очі побачиш; і жінкам скажу</p>
+        <p class="num"></p>
+        <p class="gr">καλά, σὺ δ᾽ ὀφθαλμοῖσιν ἴδῃς, εἴπω δὲ γυναιξὶ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">обід у покоях зладити з того, що вдосталь є.</p>
+        <p class="num"></p>
+        <p class="gr">δεῖπνον ἐνὶ μεγάροις τετυκεῖν ἅλις ἔνδον ἐόντων.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">І слава, і пишнота, і користь — усе разом:</p>
+        <p class="num"></p>
+        <p class="gr">ἀμφότερον, κῦδός τε καὶ ἀγλαΐη καὶ ὄνειαρ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">пообідавши, вирушати в дорогу далеку по землі безмежній.</p>
+        <p class="num"></p>
+        <p class="gr">δειπνήσαντας ἴμεν πολλὴν ἐπ᾽ ἀπείρονα γαῖαν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А як хочеш звернути через Елладу і серединний Аргос,</p>
+        <p class="num">80</p>
+        <p class="gr">εἰ δ᾽ ἐθέλεις τραφθῆναι ἀν᾽ Ἑλλάδα καὶ μέσον Ἄργος,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">то й сам я з тобою піду, і коней тобі запряжу,</p>
+        <p class="num"></p>
+        <p class="gr">ὄφρα τοι αὐτὸς ἕπωμαι, ὑποζεύξω δέ τοι ἵππους,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і по містах людських тебе поведу; і ніхто нас</p>
+        <p class="num"></p>
+        <p class="gr">ἄστεα δ᾽ ἀνθρώπων ἡγήσομαι· οὐδέ τις ἡμέας</p>
+      </div>
+      <div class="verse">
+        <p class="ua">так просто не відпустить, а щось одне дасть повезти:</p>
+        <p class="num"></p>
+        <p class="gr">αὔτως ἀππέμψει, δώσει δέ τι ἕν γε φέρεσθαι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">чи то триніг із доброї міді, чи казан,</p>
+        <p class="num"></p>
+        <p class="gr">ἠέ τινα τριπόδων εὐχάλκων ἠὲ λεβήτων,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">чи двох мулів, чи золотий келих».</p>
+        <p class="num">85</p>
+        <p class="gr">ἠὲ δύ᾽ ἡμιόνους ἠὲ χρύσειον ἄλεισον.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Йому ж розважливий Телемах відповів:</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ αὖ Τηλέμαχος πεπνυμένος ἀντίον ηὔδα·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Атріде Менелаю, паростку Зевсів, проводирю люду!</p>
+        <p class="num"></p>
+        <p class="gr">«Ἀτρεΐδη Μενέλαε διοτρεφές, ὄρχαμε λαῶν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Хочу вже вернутись до себе: не лишив-бо я</p>
+        <p class="num"></p>
+        <p class="gr">βούλομαι ἤδη νεῖσθαι ἐφ᾽ ἡμέτερ᾽· οὐ γὰρ ὄπισθεν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">сторожа над своїм майном, ідучи, —</p>
+        <p class="num"></p>
+        <p class="gr">οὖρον ἰὼν κατέλειπον ἐπὶ κτεάτεσσιν ἐμοῖσιν·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">щоб я, батька богорівного шукаючи, сам не загинув,</p>
+        <p class="num">90</p>
+        <p class="gr">μὴ πατέρ᾽ ἀντίθεον διζήμενος αὐτὸς ὄλωμαι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">чи щоб добра коштовного з покоїв моїх не пропало».</p>
+        <p class="num"></p>
+        <p class="gr">ἤ τί μοι ἐκ μεγάρων κειμήλιον ἐσθλὸν ὄληται.»</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="peplos">
+    <h2>Пеплос Єлени</h2>
+    <p class="lines-range">рядки 92–132</p>
+    <div class="poem">
+      <div class="verse">
+        <p class="ua drop">А коли це почув Менелай, славний у бою,</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὰρ ἐπεὶ τό γ᾽ ἄκουσε βοὴν ἀγαθὸς Μενέλαος,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">одразу дружині своїй і служницям звелів</p>
+        <p class="num"></p>
+        <p class="gr">αὐτίκ᾽ ἄρ᾽ ᾗ ἀλόχῳ ἠδὲ δμῳῇσι κέλευσε</p>
+      </div>
+      <div class="verse">
+        <p class="ua">обід у покоях зладити з того, що вдосталь є.</p>
+        <p class="num"></p>
+        <p class="gr">δεῖπνον ἐνὶ μεγάροις τετυκεῖν ἅλις ἔνδον ἐόντων.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Близько до нього прийшов Етеоней Боетід,</p>
+        <p class="num">95</p>
+        <p class="gr">ἀγχίμολον δέ οἱ ἦλθε Βοηθοΐδης Ἐτεωνεύς,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">підвівшись із ложа: недалеко-бо він жив від нього.</p>
+        <p class="num"></p>
+        <p class="gr">ἀνστὰς ἐξ εὐνῆς, ἐπεὶ οὐ πολὺ ναῖεν ἀπ᾽ αὐτοῦ·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Йому вогонь розпалити велів Менелай, славний у бою,</p>
+        <p class="num"></p>
+        <p class="gr">τὸν πῦρ κῆαι ἄνωγε βοὴν ἀγαθὸς Μενέλαος</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і м'яса спекти; а той, почувши, не ослухався.</p>
+        <p class="num"></p>
+        <p class="gr">ὀπτῆσαί τε κρεῶν· ὁ δ᾽ ἄρ᾽ οὐκ ἀπίθησεν ἀκούσας.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Сам же він зійшов до комори запашної,</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὸς δ᾽ ἐς θάλαμον κατεβήσετο κηώεντα,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">не сам: із ним ішли Єлена і Мегапент.</p>
+        <p class="num">100</p>
+        <p class="gr">οὐκ οἶος, ἅμα τῷ γ᾽ Ἑλένη κίε καὶ Μεγαπένθης.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А коли прийшли туди, де скарби лежали,</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλ᾽ ὅτε δή ῥ᾽ ἵκανον ὅθι κειμήλια κεῖτο,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Атрід тоді взяв келих дводонний,</p>
+        <p class="num"></p>
+        <p class="gr">Ἀτρεΐδης μὲν ἔπειτα δέπας λάβεν ἀμφικύπελλον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а синові Мегапенту велів кратер нести</p>
+        <p class="num"></p>
+        <p class="gr">υἱὸν δὲ κρητῆρα φέρειν Μεγαπένθε᾽ ἄνωγεν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">срібний; Єлена ж стала при скринях,</p>
+        <p class="num"></p>
+        <p class="gr">ἀργύρεον· Ἑλένη δὲ παρίστατο φωριαμοῖσιν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">де були в неї пеплоси всебарвні, які сама виткала.</p>
+        <p class="num">105</p>
+        <p class="gr">ἔνθ᾽ ἔσαν οἱ πέπλοι παμποίκιλοι, οὓς κάμεν αὐτή.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Один із них піднявши, несла Єлена, божиста між жінок, —</p>
+        <p class="num"></p>
+        <p class="gr">τῶν ἕν᾽ ἀειραμένη Ἑλένη φέρε, δῖα γυναικῶν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">той, що найкращий був узорами і найбільший,</p>
+        <p class="num"></p>
+        <p class="gr">ὃς κάλλιστος ἔην ποικίλμασιν ἠδὲ μέγιστος,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і сяяв, як зоря; а лежав він найнижче за інших.</p>
+        <p class="num"></p>
+        <p class="gr">ἀστὴρ δ᾽ ὣς ἀπέλαμπεν· ἔκειτο δὲ νείατος ἄλλων.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Пішли вони далі покоєм, аж поки дійшли</p>
+        <p class="num"></p>
+        <p class="gr">βὰν δ᾽ ἰέναι προτέρω διὰ δώματος, ἧος ἵκοντο</p>
+      </div>
+      <div class="verse">
+        <p class="ua">до Телемаха. І промовив до нього русявий Менелай:</p>
+        <p class="num">110</p>
+        <p class="gr">Τηλέμαχον· τὸν δὲ προσέφη ξανθὸς Μενέλαος·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Телемаху! Хай тобі повернення, як ти в думках прагнеш,</p>
+        <p class="num"></p>
+        <p class="gr">«Τηλέμαχ᾽, ἦ τοι νόστον, ὅπως φρεσὶ σῇσι μενοινᾷς,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Зевс звершить, широкогримучий Гери муж.</p>
+        <p class="num"></p>
+        <p class="gr">ὥς τοι Ζεὺς τελέσειεν, ἐρίγδουπος πόσις Ἥρης.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А з дарів, скільки в домі моїм скарбів лежить,</p>
+        <p class="num"></p>
+        <p class="gr">δώρων δ᾽, ὅσσ᾽ ἐν ἐμῷ οἴκῳ κειμήλια κεῖται,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">дам тобі той, що найкращий і найцінніший:</p>
+        <p class="num"></p>
+        <p class="gr">δώσω ὃ κάλλιστον καὶ τιμηέστατόν ἐστι.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">дам тобі кратер мистецький; срібний</p>
+        <p class="num">115</p>
+        <p class="gr">δώσω τοι κρητῆρα τετυγμένον· ἀργύρεος δὲ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">він увесь, а вінця золотом окуті —</p>
+        <p class="num"></p>
+        <p class="gr">ἐστὶν ἅπας, χρυσῷ δ᾽ ἐπὶ χείλεα κεκράανται,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Гефестова робота; дав його герой Федім,</p>
+        <p class="num"></p>
+        <p class="gr">ἔργον δ᾽ Ἡφαίστοιο· πόρεν δέ ἑ Φαίδιμος ἥρως,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">цар сідонян, коли його дім прихистив</p>
+        <p class="num"></p>
+        <p class="gr">Σιδονίων βασιλεύς, ὅθ᾽ ἑὸς δόμος ἀμφεκάλυψε</p>
+      </div>
+      <div class="verse">
+        <p class="ua">мене, що туди прибув. Його тобі й хочу дати».</p>
+        <p class="num"></p>
+        <p class="gr">κεῖσέ με νοστήσαντα· τεῒν δ᾽ ἐθέλω τόδ᾽ ὀπάσσαι.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Так промовивши, вклав йому в руку келих дводонний</p>
+        <p class="num">120</p>
+        <p class="gr">ὣς εἰπὼν ἐν χειρὶ τίθει δέπας ἀμφικύπελλον</p>
+      </div>
+      <div class="verse">
+        <p class="ua">герой Атрід; а кратер блискучий</p>
+        <p class="num"></p>
+        <p class="gr">ἥρως Ἀτρεΐδης· ὁ δ᾽ ἄρα κρητῆρα φαεινὸν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">приніс і поставив перед ним могутній Мегапент,</p>
+        <p class="num"></p>
+        <p class="gr">θῆκ᾽ αὐτοῦ προπάροιθε φέρων κρατερὸς Μεγαπένθης,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">срібний. А Єлена гарнощока стала поруч,</p>
+        <p class="num"></p>
+        <p class="gr">ἀργύρεον· Ἑλένη δὲ παρίστατο καλλιπάρῃος</p>
+      </div>
+      <div class="verse">
+        <p class="ua">пеплос у руках тримаючи, і слово промовила:</p>
+        <p class="num"></p>
+        <p class="gr">πέπλον ἔχουσ᾽ ἐν χερσίν, ἔπος τ᾽ ἔφατ᾽ ἔκ τ᾽ ὀνόμαζε·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Дарунок і я тобі, дитино люба, оцей даю —</p>
+        <p class="num">125</p>
+        <p class="gr">«δῶρόν τοι καὶ ἐγώ, τέκνον φίλε, τοῦτο δίδωμι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">пам'ять рук Єлени, на весілля жадану пору,</p>
+        <p class="num"></p>
+        <p class="gr">μνῆμ᾽ Ἑλένης χειρῶν, πολυηράτου ἐς γάμου ὥρην,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">щоб дружина твоя носила; а доти при любій матері</p>
+        <p class="num"></p>
+        <p class="gr">σῇ ἀλόχῳ φορέειν· τῆος δὲ φίλῃ παρὰ μητρὶ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">хай лежить у покоях. Ти ж радісно дістанься</p>
+        <p class="num"></p>
+        <p class="gr">κείσθω ἐνὶ μεγάρῳ. σὺ δέ μοι χαίρων ἀφίκοιο</p>
+      </div>
+      <div class="verse">
+        <p class="ua">дому доброзбудованого і рідної своєї землі».</p>
+        <p class="num"></p>
+        <p class="gr">οἶκον ἐϋκτίμενον καὶ σὴν ἐς πατρίδα γαῖαν.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Так промовивши, вклала в руки; а він узяв, радіючи.</p>
+        <p class="num">130</p>
+        <p class="gr">ὣς εἰποῦσ᾽ ἐν χερσὶ τίθει, ὁ δ᾽ ἐδέξατο χαίρων.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">І все те в кошик колісниці поклав герой Пейсістрат,</p>
+        <p class="num"></p>
+        <p class="gr">καὶ τὰ μὲν ἐς πείρινθα τίθει Πεισίστρατος ἥρως</p>
+      </div>
+      <div class="verse">
+        <p class="ua">прийнявши, і все оглядав, дивуючись серцем.</p>
+        <p class="num"></p>
+        <p class="gr">δεξάμενος, καὶ πάντα ἑῷ θηήσατο θυμῷ·</p>
+      </div>
+    </div>
+  </section>
+  <section id="orel">
+    <h2>Орел із гускою</h2>
+    <p class="lines-range">рядки 133–188</p>
+    <div class="poem">
+      <div class="verse">
+        <p class="ua drop">А їх повів до дому русявоголовий Менелай.</p>
+        <p class="num"></p>
+        <p class="gr">τοὺς δ᾽ ἦγε πρὸς δῶμα κάρη ξανθὸς Μενέλαος.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">І посідали вони обидва на крісла і трони.</p>
+        <p class="num"></p>
+        <p class="gr">ἑζέσθην δ᾽ ἄρ᾽ ἔπειτα κατὰ κλισμούς τε θρόνους τε.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Служниця воду для рук принесла у глеку</p>
+        <p class="num">135</p>
+        <p class="gr">χέρνιβα δ᾽ ἀμφίπολος προχόῳ ἐπέχευε φέρουσα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">гарному, золотому, і зливала над срібним тазом,</p>
+        <p class="num"></p>
+        <p class="gr">καλῇ χρυσείῃ, ὑπὲρ ἀργυρέοιο λέβητος,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">щоб умитися; потім гладенький стіл підсунула.</p>
+        <p class="num"></p>
+        <p class="gr">νίψασθαι· παρὰ δὲ ξεστὴν ἐτάνυσσε τράπεζαν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Поважна ключниця хліб принесла й поклала,</p>
+        <p class="num"></p>
+        <p class="gr">σῖτον δ᾽ αἰδοίη ταμίη παρέθηκε φέρουσα,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і страв багато додала, радо ділячись запасами;</p>
+        <p class="num"></p>
+        <p class="gr">εἴδατα πόλλ᾽ ἐπιθεῖσα, χαριζομένη παρεόντων·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а Боетід м'ясо краяв і частки роздавав;</p>
+        <p class="num">140</p>
+        <p class="gr">πὰρ δὲ Βοηθοΐδης κρέα δαίετο καὶ νέμε μοίρας·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вино ж розливав син Менелая преславного.</p>
+        <p class="num"></p>
+        <p class="gr">οἰνοχόει δ᾽ υἱὸς Μενελάου κυδαλίμοιο.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Вони ж до наїдків, що лежали готові, руки простягли.</p>
+        <p class="num"></p>
+        <p class="gr">οἱ δ᾽ ἐπ᾽ ὀνείαθ᾽ ἑτοῖμα προκείμενα χεῖρας ἴαλλον.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А як жагу до пиття і їжі вдовольнили,</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὰρ ἐπεὶ πόσιος καὶ ἐδητύος ἐξ ἔρον ἕντο,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тоді Телемах і Несторів світлий син</p>
+        <p class="num"></p>
+        <p class="gr">δὴ τότε Τηλέμαχος καὶ Νέστορος ἀγλαὸς υἱὸς</p>
+      </div>
+      <div class="verse">
+        <p class="ua">коней запрягли і на колісницю оздоблену зійшли,</p>
+        <p class="num">145</p>
+        <p class="gr">ἵππους τε ζεύγνυντ᾽ ἀνά θ᾽ ἅρματα ποικίλ᾽ ἔβαινον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і виїхали з передсінка і галереї гучної.</p>
+        <p class="num"></p>
+        <p class="gr">ἐκ δ᾽ ἔλασαν προθύροιο καὶ αἰθούσης ἐριδούπου.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А за ними вийшов Атрід, русявий Менелай,</p>
+        <p class="num"></p>
+        <p class="gr">τοὺς δὲ μετ᾽ Ἀτρεΐδης ἔκιε ξανθὸς Μενέλαος,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вино медовомисле в правиці тримаючи,</p>
+        <p class="num"></p>
+        <p class="gr">οἶνον ἔχων ἐν χειρὶ μελίφρονα δεξιτερῆφι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">у келиху золотім — щоб, узливши, вони рушали.</p>
+        <p class="num"></p>
+        <p class="gr">ἐν δέπαϊ χρυσέῳ, ὄφρα λείψαντε κιοίτην.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Став він перед кіньми і, вітаючи, промовив:</p>
+        <p class="num">150</p>
+        <p class="gr">στῆ δ᾽ ἵππων προπάροιθε, δεδισκόμενος δὲ προσηύδα·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Радійте, юнаки, і Несторові, пастиреві люду,</p>
+        <p class="num"></p>
+        <p class="gr">«χαίρετον, ὦ κούρω, καὶ Νέστορι ποιμένι λαῶν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">скажіть: він-бо мені, як батько, лагідний був,</p>
+        <p class="num"></p>
+        <p class="gr">εἰπεῖν· ἦ γὰρ ἐμοί γε πατὴρ ὣς ἤπιος ἦεν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">поки під Троєю ми воювали, сини ахейців».</p>
+        <p class="num"></p>
+        <p class="gr">ἧος ἐνὶ Τροίῃ πολεμίζομεν υἷες Ἀχαιῶν.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Йому ж розважливий Телемах відповів:</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ αὖ Τηλέμαχος πεπνυμένος ἀντίον ηὔδα·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Так, паростку Зевсів, йому ми, прийшовши,</p>
+        <p class="num">155</p>
+        <p class="gr">«καὶ λίην κείνῳ γε, διοτρεφές, ὡς ἀγορεύεις,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">все це розкажемо. Якби ж і я так само,</p>
+        <p class="num"></p>
+        <p class="gr">πάντα τάδ᾽ ἐλθόντες καταλέξομεν· αἲ γὰρ ἐγὼν ὣς</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вернувшись на Ітаку, Одіссея в домі заставши,</p>
+        <p class="num"></p>
+        <p class="gr">νοστήσας Ἰθάκηνδε, κιχὼν Ὀδυσῆ᾽ ἐνὶ οἴκῳ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">сказав, що від тебе, приязні всієї зазнавши,</p>
+        <p class="num"></p>
+        <p class="gr">εἴποιμ᾽ ὡς παρὰ σεῖο τυχὼν φιλότητος ἁπάσης</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вертаюсь — і везу скарбів багато і гарних!»</p>
+        <p class="num"></p>
+        <p class="gr">ἔρχομαι, αὐτὰρ ἄγω κειμήλια πολλὰ καὶ ἐσθλά.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Щойно він це сказав, як праворуч птах пролетів —</p>
+        <p class="num">160</p>
+        <p class="gr">ὣς ἄρα οἱ εἰπόντι ἐπέπτατο δεξιὸς ὄρνις,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">орел, білу гуску в пазурах несучи, величезну,</p>
+        <p class="num"></p>
+        <p class="gr">αἰετὸς ἀργὴν χῆνα φέρων ὀνύχεσσι πέλωρον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">свійську, з двору; а слідом, гукаючи, бігли</p>
+        <p class="num"></p>
+        <p class="gr">ἥμερον ἐξ αὐλῆς· οἱ δ᾽ ἰΰζοντες ἕποντο</p>
+      </div>
+      <div class="verse">
+        <p class="ua">мужі і жінки. А він, близько до них підлетівши,</p>
+        <p class="num"></p>
+        <p class="gr">ἀνέρες ἠδὲ γυναῖκες· ὁ δέ σφισιν ἐγγύθεν ἐλθὼν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">праворуч шугнув перед кіньми. Вони ж, побачивши,</p>
+        <p class="num"></p>
+        <p class="gr">δεξιὸς ἤϊξε πρόσθ᾽ ἵππων· οἱ δὲ ἰδόντες</p>
+      </div>
+      <div class="verse">
+        <p class="ua">зраділи, і в усіх у грудях дух зігрівся.</p>
+        <p class="num">165</p>
+        <p class="gr">γήθησαν, καὶ πᾶσιν ἐνὶ φρεσὶ θυμὸς ἰάνθη.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Першим до них Несторід Пейсістрат промовив:</p>
+        <p class="num"></p>
+        <p class="gr">τοῖσι δὲ Νεστορίδης Πεισίστρατος ἤρχετο μύθων·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Розваж, Менелаю, паростку Зевсів, проводирю люду:</p>
+        <p class="num"></p>
+        <p class="gr">«φράζεο δή, Μενέλαε διοτρεφές, ὄρχαμε λαῶν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">нам обом це знамення бог явив — чи тобі самому?»</p>
+        <p class="num"></p>
+        <p class="gr">ἢ νῶϊν τόδ᾽ ἔφηνε θεὸς τέρας ἦε σοὶ αὐτῷ.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Так він сказав. І задумався Менелай, Аресові любий,</p>
+        <p class="num"></p>
+        <p class="gr">ὣς φάτο, μερμήριξε δ᾽ ἀρηΐφιλος Μενέλαος,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">як би йому до ладу відповісти, розваживши.</p>
+        <p class="num">170</p>
+        <p class="gr">ὅππως οἱ κατὰ μοῖραν ὑποκρίναιτο νοήσας.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Та Єлена довгошатна, випередивши, мовила слово:</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ Ἑλένη τανύπεπλος ὑποφθαμένη φάτο μῦθον·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Слухайте мене: я провіщу, як мені в душу</p>
+        <p class="num"></p>
+        <p class="gr">«κλῦτέ μευ· αὐτὰρ ἐγὼ μαντεύσομαι, ὡς ἐνὶ θυμῷ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">безсмертні вкладають і як, гадаю, звершиться.</p>
+        <p class="num"></p>
+        <p class="gr">ἀθάνατοι βάλλουσι καὶ ὡς τελέεσθαι ὀΐω.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Як цей орел, гуску, вигодувану в домі, вихопив,</p>
+        <p class="num"></p>
+        <p class="gr">ὡς ὅδε χῆν᾽ ἥρπαξ᾽ ἀτιταλλομένην ἐνὶ οἴκῳ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">прилетівши з гори, де його рід і виводок, —</p>
+        <p class="num">175</p>
+        <p class="gr">ἐλθὼν ἐξ ὄρεος, ὅθι οἱ γενεή τε τόκος τε,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">так Одіссей, багато лих зазнавши і багато наблукавшись,</p>
+        <p class="num"></p>
+        <p class="gr">ὣς Ὀδυσεὺς κακὰ πολλὰ παθὼν καὶ πόλλ᾽ ἐπαληθεὶς</p>
+      </div>
+      <div class="verse">
+        <p class="ua">додому вернеться і відплатить; а може, він і вже</p>
+        <p class="num"></p>
+        <p class="gr">οἴκαδε νοστήσει καὶ τίσεται· ἠὲ καὶ ἤδη</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вдома — і женихам усім лихо садить».</p>
+        <p class="num"></p>
+        <p class="gr">οἴκοι, ἀτὰρ μνηστῆρσι κακὸν πάντεσσι φυτεύει.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Їй же розважливий Телемах відповів:</p>
+        <p class="num"></p>
+        <p class="gr">τὴν δ᾽ αὖ Τηλέμαχος πεπνυμένος ἀντίον ηὔδα·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Хай так нині вчинить Зевс, широкогримучий Гери муж, —</p>
+        <p class="num">180</p>
+        <p class="gr">«οὕτω νῦν Ζεὺς θείη, ἐρίγδουπος πόσις Ἥρης·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тоді б я й там тобі, як богині, молився».</p>
+        <p class="num"></p>
+        <p class="gr">τῷ κέν τοι καὶ κεῖθι θεῷ ὣς εὐχετοῴμην.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Мовив — і батогом по конях ударив. А ті прудко</p>
+        <p class="num"></p>
+        <p class="gr">ἦ καὶ ἐφ᾽ ἵπποιϊν μάστιν βάλεν· οἱ δὲ μάλ᾽ ὦκα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">помчали на рівнину, крізь місто рвучись.</p>
+        <p class="num"></p>
+        <p class="gr">ἤϊξαν πεδίονδε διὰ πτόλιος μεμαῶτες.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Цілий день вони трясли ярмом, обабіч його тримаючи.</p>
+        <p class="num"></p>
+        <p class="gr">οἱ δὲ πανημέριοι σεῖον ζυγὸν ἀμφὶς ἔχοντες.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Сіло сонце, і тінями вкрились усі дороги;</p>
+        <p class="num">185</p>
+        <p class="gr">δύσετό τ᾽ ἠέλιος σκιόωντό τε πᾶσαι ἀγυιαί·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і до Фер вони прибули, до дому Діокла,</p>
+        <p class="num"></p>
+        <p class="gr">ἐς Φηρὰς δ᾽ ἵκοντο Διοκλῆος ποτὶ δῶμα,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">сина Ортілоха, що його породив Алфей.</p>
+        <p class="num"></p>
+        <p class="gr">υἱέος Ὀρτιλόχοιο, τὸν Ἀλφειὸς τέκε παῖδα.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Там переночували вони, і він їм гостинці поклав.</p>
+        <p class="num"></p>
+        <p class="gr">ἔνθα δὲ νύκτ᾽ ἄεσαν, ὁ δὲ τοῖς πὰρ ξείνια θῆκεν.</p>
+      </div>
+    </div>
+  </section>
+  <section id="obkhid_pilosa">
+    <h2>Обхід Пілоса</h2>
+    <p class="lines-range">рядки 189–221</p>
+    <div class="poem">
+      <div class="verse">
+        <p class="ua drop">Щойно з'явилась рання Зоря рожевоперста,</p>
+        <p class="num"></p>
+        <p class="gr">ἦμος δ᾽ ἠριγένεια φάνη ῥοδοδάκτυλος Ἠώς,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">коней вони запрягли і на колісницю оздоблену зійшли,</p>
+        <p class="num">190</p>
+        <p class="gr">ἵππους τε ζεύγνυντ᾽ ἀνά θ᾽ ἅρματα ποικίλ᾽ ἔβαινον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і виїхали з передсінка і галереї гучної.</p>
+        <p class="num"></p>
+        <p class="gr">ἐκ δ᾽ ἔλασαν προθύροιο καὶ αἰθούσης ἐριδούπου·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Батогом хльоснув, поганяючи, — і ті не проти волі летіли.</p>
+        <p class="num"></p>
+        <p class="gr">μάστιξεν δ᾽ ἐλάαν, τὼ δ᾽ οὐκ ἄκοντε πετέσθην.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">І швидко потім прибули вони до Пілоса, стрімкого міста.</p>
+        <p class="num"></p>
+        <p class="gr">αἶψα δ᾽ ἔπειθ᾽ ἵκοντο Πύλου αἰπὺ πτολίεθρον·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Тоді Телемах до Несторового сина промовив:</p>
+        <p class="num"></p>
+        <p class="gr">καὶ τότε Τηλέμαχος προσεφώνεε Νέστορος υἱόν·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Несторіде! Як би ти, пообіцявши, звершив мені</p>
+        <p class="num">195</p>
+        <p class="gr">«Νεστορίδη, πῶς κέν μοι ὑποσχόμενος τελέσειας</p>
+      </div>
+      <div class="verse">
+        <p class="ua">слово моє? Гостями-бо ми навіки хвалимось бути</p>
+        <p class="num"></p>
+        <p class="gr">μῦθον ἐμόν; ξεῖνοι δὲ διαμπερὲς εὐχόμεθ᾽ εἶναι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">через приязнь батьків; та й однолітки ми,</p>
+        <p class="num"></p>
+        <p class="gr">ἐκ πατέρων φιλότητος, ἀτὰρ καὶ ὁμήλικές εἰμεν·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а ця дорога ще більше нас у однодумність введе.</p>
+        <p class="num"></p>
+        <p class="gr">ἥδε δ᾽ ὁδὸς καὶ μᾶλλον ὁμοφροσύνῃσιν ἐνήσει.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Не вези мене повз судно, паростку Зевсів, — лиши тут,</p>
+        <p class="num"></p>
+        <p class="gr">μή με παρὲξ ἄγε νῆα, διοτρεφές, ἀλλὰ λίπ᾽ αὐτοῦ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">щоб старий проти волі мене в домі своїм не затримав,</p>
+        <p class="num">200</p>
+        <p class="gr">μή μ᾽ ὁ γέρων ἀέκοντα κατάσχῃ ᾧ ἐνὶ οἴκῳ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">гостити прагнучи: мені ж бо треба швидше дістатись».</p>
+        <p class="num"></p>
+        <p class="gr">ἱέμενος φιλέειν· ἐμὲ δὲ χρεὼ θᾶσσον ἱκέσθαι.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Так він сказав. А Несторід у душі своїй розважив,</p>
+        <p class="num"></p>
+        <p class="gr">ὣς φάτο, Νεστορίδης δ᾽ ἄρ᾽ ἑῷ συμφράσσατο θυμῷ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">як би йому до ладу обіцяне звершити.</p>
+        <p class="num"></p>
+        <p class="gr">ὅππως οἱ κατὰ μοῖραν ὑποσχόμενος τελέσειεν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">І ось як здалось йому, розваживши, найкраще:</p>
+        <p class="num"></p>
+        <p class="gr">ὧδε δέ οἱ φρονέοντι δοάσσατο κέρδιον εἶναι·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">повернув він коней до судна швидкого й до берега моря</p>
+        <p class="num">205</p>
+        <p class="gr">στρέψ᾽ ἵππους ἐπὶ νῆα θοὴν καὶ θῖνα θαλάσσης,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і на кормі судна виклав дари прекрасні —</p>
+        <p class="num"></p>
+        <p class="gr">νηῒ δ᾽ ἐνὶ πρύμνῃ ἐξαίνυτο κάλλιμα δῶρα,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">одіж і золото, що Менелай йому дав, —</p>
+        <p class="num"></p>
+        <p class="gr">ἐσθῆτα χρυσόν τε, τά οἱ Μενέλαος ἔδωκε·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і, підганяючи, промовив слова крилаті:</p>
+        <p class="num"></p>
+        <p class="gr">καί μιν ἐποτρύνων ἔπεα πτερόεντα προσηύδα·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Мерщій тепер сходь і клич усіх супутців,</p>
+        <p class="num"></p>
+        <p class="gr">«σπουδῇ νῦν ἀνάβαινε κέλευέ τε πάντας ἑταίρους,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">перш ніж я додому прийду і старому скажу.</p>
+        <p class="num">210</p>
+        <p class="gr">πρὶν ἐμὲ οἴκαδ᾽ ἱκέσθαι ἀπαγγεῖλαί τε γέροντι.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Добре-бо я знаю це і думкою, і серцем:</p>
+        <p class="num"></p>
+        <p class="gr">εὖ γὰρ ἐγὼ τόδε οἶδα κατὰ φρένα καὶ κατὰ θυμόν·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">такий уже в нього дух владний — не відпустить тебе,</p>
+        <p class="num"></p>
+        <p class="gr">οἷος κείνου θυμὸς ὑπέρβιος, οὔ σε μεθήσει,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а сам прийде сюди кликати; і, кажу тобі,</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλ᾽ αὐτὸς καλέων δεῦρ᾽ εἴσεται, οὐδέ ἕ φημι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">назад порожнім не піде: розгнівається-бо страшенно».</p>
+        <p class="num"></p>
+        <p class="gr">ἂψ ἰέναι κενεόν· μάλα γὰρ κεχολώσεται ἔμπης.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Так промовивши, погнав він коней гарногривих</p>
+        <p class="num">215</p>
+        <p class="gr">ὣς ἄρα φωνήσας ἔλασεν καλλίτριχας ἵππους</p>
+      </div>
+      <div class="verse">
+        <p class="ua">назад до міста пілосців — і швидко дому досяг.</p>
+        <p class="num"></p>
+        <p class="gr">ἂψ Πυλίων εἰς ἄστυ, θοῶς δ᾽ ἄρα δώμαθ᾽ ἵκανε.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А Телемах супутців своїх підганяв і велів:</p>
+        <p class="num"></p>
+        <p class="gr">Τηλέμαχος δ᾽ ἑτάροισιν ἐποτρύνων ἐκέλευσεν·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Ладнайте снасті, супутці, на судні чорнім,</p>
+        <p class="num"></p>
+        <p class="gr">«ἐγκοσμεῖτε τὰ τεύχε᾽, ἑταῖροι, νηῒ μελαίνῃ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і самі зійдімо, щоб верстати нам дорогу».</p>
+        <p class="num"></p>
+        <p class="gr">αὐτοί τ᾽ ἀμβαίνωμεν, ἵνα πρήσσωμεν ὁδοῖο.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Так він сказав. І вони добре його послухались:</p>
+        <p class="num">220</p>
+        <p class="gr">ὣς ἔφαθ᾽, οἱ δ᾽ ἄρα τοῦ μάλα μὲν κλύον ἠδ᾽ ἐπίθοντο,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">одразу зійшли і сіли при кочетах.</p>
+        <p class="num"></p>
+        <p class="gr">αἶψα δ᾽ ἄρ᾽ εἴσβαινον καὶ ἐπὶ κληῖσι καθῖζον.</p>
+      </div>
+    </div>
+  </section>
+  <section id="feoklimen">
+    <h2>Теоклімен</h2>
+    <p class="lines-range">рядки 222–264</p>
+    <div class="poem">
+      <div class="verse">
+        <p class="ua drop">Отак він порався і молився, і жертву палив Афіні</p>
+        <p class="num"></p>
+        <p class="gr">ἦ τοι ὁ μὲν τὰ πονεῖτο καὶ εὔχετο, θῦε δ᾽ Ἀθήνῃ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">при кормі судна. А близько до нього прийшов муж</p>
+        <p class="num"></p>
+        <p class="gr">νηῒ πάρα πρυμνῇ· σχεδόθεν δέ οἱ ἤλυθεν ἀνὴρ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">здалеку, що тікав з Аргоса, мужа вбивши, —</p>
+        <p class="num"></p>
+        <p class="gr">τηλεδαπός, φεύγων ἐξ Ἄργεος ἄνδρα κατακτάς,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">віщун; а родом він був Меламподів нащадок,</p>
+        <p class="num">225</p>
+        <p class="gr">μάντις· ἀτὰρ γενεήν γε Μελάμποδος ἔκγονος ἦεν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">що колись жив у Пілосі, матері отар,</p>
+        <p class="num"></p>
+        <p class="gr">ὃς πρὶν μέν ποτ᾽ ἔναιε Πύλῳ ἔνι, μητέρι μήλων,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">багатий, і дім між пілосцями мав вельми пишний.</p>
+        <p class="num"></p>
+        <p class="gr">ἀφνειὸς Πυλίοισι μέγ᾽ ἔξοχα δώματα ναίων·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Та потім він до чужого краю пішов, батьківщину покинувши</p>
+        <p class="num"></p>
+        <p class="gr">δὴ τότε γ᾽ ἄλλων δῆμον ἀφίκετο, πατρίδα φεύγων</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і Нелея великосердого, найповажнішого з живих,</p>
+        <p class="num"></p>
+        <p class="gr">Νηλέα τε μεγάθυμον, ἀγαυότατον ζωόντων,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">що добра його багато цілий рік</p>
+        <p class="num">230</p>
+        <p class="gr">ὅς οἱ χρήματα πολλὰ τελεσφόρον εἰς ἐνιαυτὸν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">силою тримав. А сам він у домі Філака</p>
+        <p class="num"></p>
+        <p class="gr">εἶχε βίῃ. ὁ δὲ τῆος ἐνὶ μεγάροις Φυλάκοιο</p>
+      </div>
+      <div class="verse">
+        <p class="ua">у путах тяжких лежав, муки терплячи</p>
+        <p class="num"></p>
+        <p class="gr">δεσμῷ ἐν ἀργαλέῳ δέδετο, κρατέρ᾽ ἄλγεα πάσχων</p>
+      </div>
+      <div class="verse">
+        <p class="ua">через доньку Нелея і засліплення тяжке,</p>
+        <p class="num"></p>
+        <p class="gr">εἵνεκα Νηλῆος κούρης ἄτης τε βαρείης,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">що йому в думки вклала богиня, жахлива Ерінія.</p>
+        <p class="num"></p>
+        <p class="gr">τήν οἱ ἐπὶ φρεσὶ θῆκε θεὰ δασπλῆτις Ἐρινύς.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Та він смерті уник і корів гучномукливих</p>
+        <p class="num">235</p>
+        <p class="gr">ἀλλ᾽ ὁ μὲν ἔκφυγε κῆρα καὶ ἤλασε βοῦς ἐριμύκους</p>
+      </div>
+      <div class="verse">
+        <p class="ua">пригнав до Пілоса з Філаки, і відплатив за діло ганебне</p>
+        <p class="num"></p>
+        <p class="gr">ἐς Πύλον ἐκ Φυλάκης καὶ ἐτίσατο ἔργον ἀεικὲς</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Нелеєві богорівному; а братові дружину</p>
+        <p class="num"></p>
+        <p class="gr">ἀντίθεον Νηλῆα, κασιγνήτῳ δὲ γυναῖκα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">привів до дому. Сам же пішов до чужого краю —</p>
+        <p class="num"></p>
+        <p class="gr">ἠγάγετο πρὸς δώμαθ᾽. ὁ δ᾽ ἄλλων ἵκετο δῆμον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">до Аргоса, кіньми багатого: там-бо йому судилось</p>
+        <p class="num"></p>
+        <p class="gr">Ἄργος ἐς ἱππόβοτον· τόθι γάρ νύ οἱ αἴσιμον ἦεν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">жити, владарюючи над численними аргів'янами.</p>
+        <p class="num">240</p>
+        <p class="gr">ναιέμεναι πολλοῖσιν ἀνάσσοντ᾽ Ἀργείοισιν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Там він узяв дружину і дім високоверхий поставив,</p>
+        <p class="num"></p>
+        <p class="gr">ἔνθα δ᾽ ἔγημε γυναῖκα καὶ ὑψερεφὲς θέτο δῶμα,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і породив Антіфата й Мантія, синів могутніх.</p>
+        <p class="num"></p>
+        <p class="gr">γείνατο δ᾽ Ἀντιφάτην καὶ Μάντιον, υἷε κραταιώ.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Антіфат породив Ойклея великосердого,</p>
+        <p class="num"></p>
+        <p class="gr">Ἀντιφάτης μὲν ἔτικτεν Ὀϊκλῆα μεγάθυμον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а Ойклей — Амфіарая, що військо піднімає,</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὰρ Ὀϊκλείης λαοσσόον Ἀμφιάραον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">що його всім серцем любили Зевс егідодержавний і Аполлон</p>
+        <p class="num">245</p>
+        <p class="gr">ὃν περὶ κῆρι φίλει Ζεύς τ᾽ αἰγίοχος καὶ Ἀπόλλων</p>
+      </div>
+      <div class="verse">
+        <p class="ua">усілякою приязню; та він порога старості не досяг —</p>
+        <p class="num"></p>
+        <p class="gr">παντοίην φιλότητ᾽· οὐδ᾽ ἵκετο γήραος οὐδόν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а загинув у Фівах через жіночі дари.</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλ᾽ ὄλετ᾽ ἐν Θήβῃσι γυναίων εἵνεκα δώρων.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Сини ж його — Алкмеон і Амфілох.</p>
+        <p class="num"></p>
+        <p class="gr">τοῦ δ᾽ υἱεῖς ἐγένοντ᾽ Ἀλκμαίων Ἀμφίλοχός τε.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А Мантій породив Поліфіда і Клейта;</p>
+        <p class="num"></p>
+        <p class="gr">Μάντιος αὖ τέκετο Πολυφείδεά τε Κλεῖτόν τε·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">та Клейта злотопрестольна Зоря викрала</p>
+        <p class="num">250</p>
+        <p class="gr">ἀλλ᾽ ἦ τοι Κλεῖτον χρυσόθρονος ἥρπασεν Ἠὼς</p>
+      </div>
+      <div class="verse">
+        <p class="ua">за красу його — щоб він між безсмертними був;</p>
+        <p class="num"></p>
+        <p class="gr">κάλλεος εἵνεκα οἷο, ἵν᾽ ἀθανάτοισι μετείη·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а гордодумного Поліфіда віщуном Аполлон</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὰρ ὑπέρθυμον Πολυφείδεα μάντιν Ἀπόλλων</p>
+      </div>
+      <div class="verse">
+        <p class="ua">зробив найкращим із смертних, коли вмер Амфіарай.</p>
+        <p class="num"></p>
+        <p class="gr">θῆκε βροτῶν ὄχ᾽ ἄριστον, ἐπεὶ θάνεν Ἀμφιάραος·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Він до Гіперасії відселився, на батька розгнівавшись,</p>
+        <p class="num"></p>
+        <p class="gr">ὅς ῥ᾽ Ὑπερησίηνδ᾽ ἀπενάσσατο πατρὶ χολωθείς,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і там, живучи, всім смертним віщував.</p>
+        <p class="num">255</p>
+        <p class="gr">ἔνθ᾽ ὅ γε ναιετάων μαντεύετο πᾶσι βροτοῖσιν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Оце його син і надійшов — Теокліменом звався, —</p>
+        <p class="num"></p>
+        <p class="gr">τοῦ μὲν ἄρ᾽ υἱὸς ἐπῆλθε, Θεοκλύμενος δ᾽ ὄνομ᾽ ἦεν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">що тоді при Телемахові став; і застав його,</p>
+        <p class="num"></p>
+        <p class="gr">ὃς τότε Τηλεμάχου πέλας ἵστατο· τὸν δ᾽ ἐκίχανεν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">як той узливав і молився при судні швидкім чорнім,</p>
+        <p class="num"></p>
+        <p class="gr">σπένδοντ᾽ εὐχόμενόν τε θοῇ παρὰ νηῒ μελαίνῃ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і, звертаючись, промовив слова крилаті:</p>
+        <p class="num"></p>
+        <p class="gr">καί μιν φωνήσας ἔπεα πτερόεντα προσηύδα·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Друже! Коли вже я застав тебе, як ти жертву палиш у цьому краю,</p>
+        <p class="num">260</p>
+        <p class="gr">«ὦ φίλ᾽, ἐπεί σε θύοντα κιχάνω τῷδ᾽ ἐνὶ χώρῳ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">благаю жертвами і божеством, а потім</p>
+        <p class="num"></p>
+        <p class="gr">λίσσομ᾽ ὑπὲρ θυέων καὶ δαίμονος, αὐτὰρ ἔπειτα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і головою твоєю, і супутців, що з тобою йдуть:</p>
+        <p class="num"></p>
+        <p class="gr">σῆς τ᾽ αὐτοῦ κεφαλῆς καὶ ἑταίρων, οἵ τοι ἕπονται,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">скажи мені, як питаю, правду і не ховай:</p>
+        <p class="num"></p>
+        <p class="gr">εἰπέ μοι εἰρομένῳ νημερτέα μηδ᾽ ἐπικεύσῃς·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">хто ти і звідки з мужів? Де місто твоє і батьки?»</p>
+        <p class="num"></p>
+        <p class="gr">τίς πόθεν εἶς ἀνδρῶν; πόθι τοι πόλις ἠδὲ τοκῆες;»</p>
+      </div>
+    </div>
+  </section>
+  <section id="na_bort">
+    <h2>На борт</h2>
+    <p class="lines-range">рядки 265–300</p>
+    <div class="poem">
+      <div class="verse">
+        <p class="ua drop">Йому ж розважливий Телемах відповів:</p>
+        <p class="num">265</p>
+        <p class="gr">τὸν δ᾽ αὖ Τηλέμαχος πεπνυμένος ἀντίον ηὔδα·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Що ж, я тобі, чужинче, все розкажу відверто.</p>
+        <p class="num"></p>
+        <p class="gr">«τοιγὰρ ἐγώ τοι, ξεῖνε, μάλ᾽ ἀτρεκέως ἀγορεύσω.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">З Ітаки я родом, а батько мій — Одіссей,</p>
+        <p class="num"></p>
+        <p class="gr">ἐξ Ἰθάκης γένος εἰμί, πατὴρ δέ μοί ἐστιν Ὀδυσσεύς,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">якщо він колись був; а нині вже загинув загибеллю жалюгідною.</p>
+        <p class="num"></p>
+        <p class="gr">εἴ ποτ᾽ ἔην· νῦν δ᾽ ἤδη ἀπέφθιτο λυγρῷ ὀλέθρῳ.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Тому-то нині, супутців узявши і судно чорне,</p>
+        <p class="num"></p>
+        <p class="gr">τοὔνεκα νῦν ἑτάρους τε λαβὼν καὶ νῆα μέλαιναν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">прийшов я вивідати про батька, що давно відсутній».</p>
+        <p class="num">270</p>
+        <p class="gr">ἦλθον πευσόμενος πατρὸς δὴν οἰχομένοιο.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Відповів йому Теоклімен боговидий:</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ αὖτε προσέειπε Θεοκλύμενος θεοειδής·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Отак і я — з батьківщини: мужа вбив</p>
+        <p class="num"></p>
+        <p class="gr">«οὕτω τοι καὶ ἐγὼν ἐκ πατρίδος, ἄνδρα κατακτὰς</p>
+      </div>
+      <div class="verse">
+        <p class="ua">одноплемінного. Багато в нього братів і родичів</p>
+        <p class="num"></p>
+        <p class="gr">ἔμφυλον· πολλοὶ δὲ κασίγνητοί τε ἔται τε</p>
+      </div>
+      <div class="verse">
+        <p class="ua">в Аргосі, кіньми багатім, і великою силою вони владарюють над ахейцями.</p>
+        <p class="num"></p>
+        <p class="gr">Ἄργος ἀν᾽ ἱππόβοτον, μέγα δὲ κρατέουσιν Ἀχαιῶν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Від них смерті і чорної долі уникаючи,</p>
+        <p class="num">275</p>
+        <p class="gr">τῶν ὑπαλευάμενος θάνατον καὶ κῆρα μέλαιναν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тікаю: судилось-бо мені між людьми блукати.</p>
+        <p class="num"></p>
+        <p class="gr">φεύγω, ἐπεί νύ μοι αἶσα κατ᾽ ἀνθρώπους ἀλάλησθαι.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Тож візьми мене на судно — благальником-бо я, втікши, прийшов, —</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλά με νηὸς ἔφεσσαι, ἐπεί σε φυγὼν ἱκέτευσα,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">щоб мене не вбили: гадаю ж бо, що женуться».</p>
+        <p class="num"></p>
+        <p class="gr">μή με κατακτείνωσι· διωκέμεναι γὰρ ὀΐω.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Йому ж розважливий Телемах відповів:</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ αὖ Τηλέμαχος πεπνυμένος ἀντίον ηὔδα·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Ні, тебе, коли ти хочеш, не відштовхну від судна рівного, —</p>
+        <p class="num">280</p>
+        <p class="gr">«οὐ μὲν δή σ᾽ ἐθέλοντά γ᾽ ἀπώσω νηὸς ἐΐσης,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а йди за мною; там тебе приймуть тим, що маємо».</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλ᾽ ἕπευ· αὐτὰρ κεῖθι φιλήσεαι, οἷά κ᾽ ἔχωμεν.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Так промовивши, узяв у нього мідного списа</p>
+        <p class="num"></p>
+        <p class="gr">ὣς ἄρα φωνήσας οἱ ἐδέξατο χάλκεον ἔγχος,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і поклав його на помості судна двовигинного;</p>
+        <p class="num"></p>
+        <p class="gr">καὶ τό γ᾽ ἐπ᾽ ἰκριόφιν τάνυσεν νεὸς ἀμφιελίσσης·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і сам зійшов на судно мореплавне.</p>
+        <p class="num"></p>
+        <p class="gr">ἂν δὲ καὶ αὐτὸς νηὸς ἐβήσετο ποντοπόροιο.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">На кормі він потім сів, а поруч себе</p>
+        <p class="num">285</p>
+        <p class="gr">ἐν πρύμνῃ δ᾽ ἄρ᾽ ἔπειτα καθέζετο, πὰρ δὲ οἷ αὐτῷ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">посадовив Теоклімена; а ті причали відв'язали.</p>
+        <p class="num"></p>
+        <p class="gr">εἷσε Θεοκλύμενον· τοὶ δὲ πρυμνήσι᾽ ἔλυσαν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Телемах же, супутців підганяючи, велів</p>
+        <p class="num"></p>
+        <p class="gr">Τηλέμαχος δ᾽ ἑτάροισιν ἐποτρύνας ἐκέλευσεν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">до снастей братися; і вони поспішно послухались.</p>
+        <p class="num"></p>
+        <p class="gr">ὅπλων ἅπτεσθαι· τοὶ δ᾽ ἐσσυμένως ἐπίθοντο.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Щоглу ялинову всередині гнізда порожнистого</p>
+        <p class="num"></p>
+        <p class="gr">ἱστὸν δ᾽ εἰλάτινον κοίλης ἔντοσθε μεσόδμης</p>
+      </div>
+      <div class="verse">
+        <p class="ua">поставили, піднявши, і линвами прикріпили,</p>
+        <p class="num">290</p>
+        <p class="gr">στῆσαν ἀείραντες, κατὰ δὲ προτόνοισιν ἔδησαν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і потягли вітрила білі ременями крученими.</p>
+        <p class="num"></p>
+        <p class="gr">ἕλκον δ᾽ ἱστία λευκὰ ἐϋστρέπτοισι βοεῦσι.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А їм вітер попутний послала ясноока Афіна,</p>
+        <p class="num"></p>
+        <p class="gr">τοῖσιν δ᾽ ἴκμενον οὖρον ἵει γλαυκῶπις Ἀθήνη,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">буйний, що крізь ефір налітав, — щоб якнайшвидше</p>
+        <p class="num"></p>
+        <p class="gr">λάβρον ἐπαιγίζοντα δι᾽ αἰθέρος, ὄφρα τάχιστα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">судно, біжачи, солону воду моря здолало.</p>
+        <p class="num"></p>
+        <p class="gr">νηῦς ἀνύσειε θέουσα θαλάσσης ἁλμυρὸν ὕδωρ.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Ішли вони повз Крунів і Халкіду гарноплинну.</p>
+        <p class="num">295</p>
+        <p class="gr">βὰν δὲ παρὰ Κρουνοὺς καὶ Χαλκίδα καλλιρέεθρον.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Сіло сонце, і тінями вкрились усі дороги;</p>
+        <p class="num"></p>
+        <p class="gr">δύσετό τ᾽ ἠέλιος σκιόωντό τε πᾶσαι ἀγυιαί·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а судно до Фей підходило, Зевсовим вітром гнане,</p>
+        <p class="num"></p>
+        <p class="gr">ἡ δὲ Φεὰς ἐπέβαλλεν ἐπειγομένη Διὸς οὔρῳ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і повз Еліду божисту, де владарюють епеї.</p>
+        <p class="num"></p>
+        <p class="gr">ἠδὲ παρ᾽ Ἤλιδα δῖαν, ὅθι κρατέουσιν Ἐπειοί.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Звідти він скерував до островів гострих,</p>
+        <p class="num"></p>
+        <p class="gr">ἔνθεν δ᾽ αὖ νήσοισιν ἐπιπροέηκε θοῇσιν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">міркуючи, чи смерті уникне, чи буде схоплений.</p>
+        <p class="num">300</p>
+        <p class="gr">ὁρμαίνων ἤ κεν θάνατον φύγοι ἦ κεν ἁλώῃ.</p>
+      </div>
+    </div>
+  </section>
+  <section id="do_mista">
+    <h2>Піду до міста</h2>
+    <p class="lines-range">рядки 301–350</p>
+    <div class="poem">
+      <div class="verse">
+        <p class="ua drop">А ті двоє в хижі — Одіссей і свинопас божистий —</p>
+        <p class="num"></p>
+        <p class="gr">τὼ δ᾽ αὖτ᾽ ἐν κλισίῃ Ὀδυσεὺς καὶ δῖος ὑφορβὸς</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вечеряли; а поруч і інші мужі вечеряли.</p>
+        <p class="num"></p>
+        <p class="gr">δορπείτην· παρὰ δέ σφιν ἐδόρπεον ἀνέρες ἄλλοι.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А як жагу до пиття і їжі вдовольнили,</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὰρ ἐπεὶ πόσιος καὶ ἐδητύος ἐξ ἔρον ἕντο,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тоді до них Одіссей промовив, свинопаса випробовуючи —</p>
+        <p class="num"></p>
+        <p class="gr">τοῖς δ᾽ Ὀδυσεὺς μετέειπε, συβώτεω πειρητίζων,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">чи й далі гостюватиме він дбайливо і велітиме</p>
+        <p class="num">305</p>
+        <p class="gr">ἤ μιν ἔτ᾽ ἐνδυκέως φιλέοι μεῖναί τε κελεύοι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">лишитись при кошарі, чи до міста його відішле:</p>
+        <p class="num"></p>
+        <p class="gr">αὐτοῦ ἐνὶ σταθμῷ, ἦ ὀτρύνειε πόλινδε·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Слухай тепер, Евмею, і всі ви, інші супутці:</p>
+        <p class="num"></p>
+        <p class="gr">«κέκλυθι νῦν, Εὔμαιε, καὶ ἄλλοι πάντες ἑταῖροι·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вранці до міста хочу я податись жебрати,</p>
+        <p class="num"></p>
+        <p class="gr">ἠῶθεν προτὶ ἄστυ λιλαίομαι ἀπονέεσθαι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">щоб тебе і супутців не обтяжувати.</p>
+        <p class="num"></p>
+        <p class="gr">πτωχεύσων, ἵνα μή σε κατατρύχω καὶ ἑταίρους.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Тож порадь мене добре і провідника дай доброго,</p>
+        <p class="num">310</p>
+        <p class="gr">ἀλλά μοι εὖ θ᾽ ὑπόθευ καὶ ἅμ᾽ ἡγεμόν᾽ ἐσθλὸν ὄπασσον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">щоб він мене відвів; а містом уже сам блукатиму,</p>
+        <p class="num"></p>
+        <p class="gr">ὅς κέ με κεῖσ᾽ ἀγάγῃ· κατὰ δὲ πτόλιν αὐτὸς ἀνάγκῃ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">із примусу — може, хтось келих і хліба дасть.</p>
+        <p class="num"></p>
+        <p class="gr">πλάγξομαι, αἴ κέν τις κοτύλην καὶ πύρνον ὀρέξῃ.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">І до дому Одіссея божистого прийшовши,</p>
+        <p class="num"></p>
+        <p class="gr">καί κ᾽ ἐλθὼν πρὸς δώματ᾽ Ὀδυσσῆος θείοιο</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вість подав би розважливій Пенелопі,</p>
+        <p class="num"></p>
+        <p class="gr">ἀγγελίην εἴποιμι περίφρονι Πηνελοπείῃ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і між женихів зухвалих замішався б,</p>
+        <p class="num">315</p>
+        <p class="gr">καί κε μνηστήρεσσιν ὑπερφιάλοισι μιγείην,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">щоб дали мені обід — вони ж бо мають незліченно.</p>
+        <p class="num"></p>
+        <p class="gr">εἴ μοι δεῖπνον δοῖεν ὀνείατα μυρί᾽ ἔχοντες.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Я б їм добре прислужився, що б вони не веліли:</p>
+        <p class="num"></p>
+        <p class="gr">αἶψά κεν εὖ δρώοιμι μετὰ σφίσιν, ὅττι θέλοιεν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">скажу-бо тобі, а ти зваж і послухай:</p>
+        <p class="num"></p>
+        <p class="gr">ἐκ γάρ τοι ἐρέω, σὺ δὲ σύνθεο καί μευ ἄκουσον·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">з ласки Гермеса-провідника, що всім людським</p>
+        <p class="num"></p>
+        <p class="gr">Ἑρμείαο ἕκητι διακτόρου, ὅς ῥά τε πάντων</p>
+      </div>
+      <div class="verse">
+        <p class="ua">ділам чарівність і славу дає,</p>
+        <p class="num">320</p>
+        <p class="gr">ἀνθρώπων ἔργοισι χάριν καὶ κῦδος ὀπάζει,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">у прислузі зі мною жоден смертний не зрівняється:</p>
+        <p class="num"></p>
+        <p class="gr">δρηστοσύνῃ οὐκ ἄν μοι ἐρίσσειε βροτὸς ἄλλος,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і вогонь добре скласти, і дрова сухі порубати,</p>
+        <p class="num"></p>
+        <p class="gr">πῦρ τ᾽ εὖ νηῆσαι διά τε ξύλα δανὰ κεάσσαι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і покраяти, і спекти, і вина розлити —</p>
+        <p class="num"></p>
+        <p class="gr">δαιτρεῦσαί τε καὶ ὀπτῆσαι καὶ οἰνοχοῆσαι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">усе те, чим менші великим прислуговують».</p>
+        <p class="num"></p>
+        <p class="gr">οἷά τε τοῖς ἀγαθοῖσι παραδρώωσι χέρηες.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">До нього ти тяжко зітхнувши, Евмею-свинопасе, промовив:</p>
+        <p class="num">325</p>
+        <p class="gr">τὸν δὲ μέγ᾽ ὀχθήσας προσέφης, Εὔμαιε συβῶτα·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Горе, чужинче! Чому ж це в думках у тебе</p>
+        <p class="num"></p>
+        <p class="gr">«ὤ μοι, ξεῖνε, τίη τοι ἐνὶ φρεσὶ τοῦτο νόημα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">з'явилось? Ти ж бо там таки й загинути прагнеш,</p>
+        <p class="num"></p>
+        <p class="gr">ἔπλετο; ἦ σύ γε πάγχυ λιλαίεαι αὐτόθ᾽ ὀλέσθαι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">якщо хочеш у юрбу женихів увійти —</p>
+        <p class="num"></p>
+        <p class="gr">εἰ δὴ μνηστήρων ἐθέλεις καταδῦναι ὅμιλον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тих, чиє зухвальство і насильство залізного неба сягає.</p>
+        <p class="num"></p>
+        <p class="gr">τῶν ὕβρις τε βίη τε σιδήρεον οὐρανὸν ἵκει.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Не такі-бо в них слуги, як ти:</p>
+        <p class="num">330</p>
+        <p class="gr">οὔ τοι τοιοίδ᾽ εἰσὶν ὑποδρηστῆρες ἐκείνων,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а юнаки, у плащі й хітони гарно вбрані,</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλὰ νέοι, χλαίνας εὖ εἱμένοι ἠδὲ χιτῶνας,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">завжди голови й обличчя намащені, —</p>
+        <p class="num"></p>
+        <p class="gr">αἰεὶ δὲ λιπαροὶ κεφαλὰς καὶ καλὰ πρόσωπα,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">оці їм прислуговують; а столи гладко тесані</p>
+        <p class="num"></p>
+        <p class="gr">οἵ σφιν ὑποδρώωσιν· ἐϋξέστοι δὲ τράπεζαι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">хлібом, і м'ясом, і вином обтяжені.</p>
+        <p class="num"></p>
+        <p class="gr">σίτου καὶ κρειῶν ἠδ᾽ οἴνου βεβρίθασιν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Тож лишайся: тобою-бо ніхто тут не обтяжений —</p>
+        <p class="num">335</p>
+        <p class="gr">ἀλλὰ μέν᾽· οὐ γάρ τίς τοι ἀνιᾶται παρεόντι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">ані я, ані хтось інший із супутців, які при мені є.</p>
+        <p class="num"></p>
+        <p class="gr">οὔτ᾽ ἐγὼ οὔτε τις ἄλλος ἑταίρων, οἵ μοι ἔασιν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А коли прийде любий син Одіссеїв,</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὰρ ἐπὴν ἔλθῃσιν Ὀδυσσῆος φίλος υἱός,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">той тебе і в плащ, і в хітон — одежу —</p>
+        <p class="num"></p>
+        <p class="gr">κεῖνός σε χλαῖνάν τε χιτῶνά τε εἵματα ἕσσει,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вбере і відпровадить, куди тобі серце й дух велять».</p>
+        <p class="num"></p>
+        <p class="gr">πέμψει δ᾽ ὅππῃ σε κραδίη θυμός τε κελεύει.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Відповів йому многостраждальний божистий Одіссей:</p>
+        <p class="num">340</p>
+        <p class="gr">τὸν δ᾽ ἠμείβετ᾽ ἔπειτα πολύτλας δῖος Ὀδυσσεύς·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Хай будеш ти, Евмею, Зевсові-батькові такий любий,</p>
+        <p class="num"></p>
+        <p class="gr">«αἴθ᾽ οὕτως, Εὔμαιε, φίλος Διὶ πατρὶ γένοιο</p>
+      </div>
+      <div class="verse">
+        <p class="ua">як мені, — що ти блукання і горе тяжке мені спинив.</p>
+        <p class="num"></p>
+        <p class="gr">ὡς ἐμοί, ὅττι μ᾽ ἔπαυσας ἄλης καὶ ὀϊζύος αἰνῆς.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Немає-бо для смертних нічого гіршого за блукання,</p>
+        <p class="num"></p>
+        <p class="gr">πλαγκτοσύνης δ᾽ οὐκ ἔστι κακώτερον ἄλλο βροτοῖσιν·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">та задля черева осоружного лиха</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλ᾽ ἕνεκ᾽ οὐλομένης γαστρὸς κακὰ κήδε᾽ ἔχουσιν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">зазнають мужі, кого блукання, і біда, і горе спіткають.</p>
+        <p class="num">345</p>
+        <p class="gr">ἀνέρες, ὅν τιν᾽ ἵκηται ἄλη καὶ πῆμα καὶ ἄλγος.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Нині ж, коли ти мене тримаєш і сина чекати велиш,</p>
+        <p class="num"></p>
+        <p class="gr">νῦν δ᾽ ἐπεὶ ἰσχανάᾳς με μένειν τε κέλεαι κεῖνον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">розкажи мені про матір Одіссея божистого</p>
+        <p class="num"></p>
+        <p class="gr">εἴπ᾽ ἄγε μοι περὶ μητρὸς Ὀδυσσῆος θείοιο</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і про батька, якого він, ідучи, на порозі старості лишив:</p>
+        <p class="num"></p>
+        <p class="gr">πατρός θ᾽, ὃν κατέλειπεν ἰὼν ἐπὶ γήραος οὐδῷ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">чи ще вони живі під промінням сонця,</p>
+        <p class="num"></p>
+        <p class="gr">ἤ που ἔτι ζώουσιν ὑπ᾽ αὐγὰς ἠελίοιο,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">чи вже померли і в оселі Аїдовій?»</p>
+        <p class="num">350</p>
+        <p class="gr">ἦ ἤδη τεθνᾶσι καὶ εἰν Ἀΐδαο δόμοισι.»</p>
+      </div>
+    </div>
+  </section>
+  <section id="laert_antikleia">
+    <h2>Лаерт і Антіклея</h2>
+    <p class="lines-range">рядки 351–402</p>
+    <div class="poem">
+      <div class="verse">
+        <p class="ua drop">Відповів йому тоді свинопас, проводир мужів:</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ αὖτε προσέειπε συβώτης, ὄρχαμος ἀνδρῶν·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Що ж, я тобі, чужинче, все розкажу відверто.</p>
+        <p class="num"></p>
+        <p class="gr">«τοιγὰρ ἐγώ τοι, ξεῖνε, μάλ᾽ ἀτρεκέως ἀγορεύσω.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Лаерт іще живий, та повсякчас Зевсові молиться,</p>
+        <p class="num"></p>
+        <p class="gr">Λαέρτης μὲν ἔτι ζώει, Διὶ δ᾽ εὔχεται αἰεὶ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">щоб дух із членів його в покоях зів'яв:</p>
+        <p class="num"></p>
+        <p class="gr">θυμὸν ἀπὸ μελέων φθίσθαι οἷς ἐν μεγάροισιν·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">страшно-бо тужить він за сином, що пішов,</p>
+        <p class="num">355</p>
+        <p class="gr">ἐκπάγλως γὰρ παιδὸς ὀδύρεται οἰχομένοιο</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і за дружиною розважливою, звінчаною, що найбільше</p>
+        <p class="num"></p>
+        <p class="gr">κουριδίης τ᾽ ἀλόχοιο δαΐφρονος, ἥ ἑ μάλιστα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">його засмутила, вмерши, і в передчасну старість увела.</p>
+        <p class="num"></p>
+        <p class="gr">ἤκαχε ἀποφθιμένη καὶ ἐν ὠμῷ γήραϊ θῆκεν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А вона від туги за сином славетним</p>
+        <p class="num"></p>
+        <p class="gr">ἡ δ᾽ ἄχεϊ οὗ παιδὸς ἀπέφθιτο κυδαλίμοιο,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">померла — смертю жалюгідною: хай так не гине ніхто,</p>
+        <p class="num"></p>
+        <p class="gr">λευγαλέῳ θανάτῳ, ὡς μὴ θάνοι ὅς τις ἐμοί γε</p>
+      </div>
+      <div class="verse">
+        <p class="ua">хто мені тут любий і приязнь являє.</p>
+        <p class="num">360</p>
+        <p class="gr">ἐνθάδε ναιετάων φίλος εἴη καί φίλα ἔρδοι.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Поки вона була жива, хоч і в горі,</p>
+        <p class="num"></p>
+        <p class="gr">ὄφρα μὲν οὖν δὴ κείνη ἔην, ἀχέουσά περ ἔμπης,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">доти мені було любо питати і розпитувати:</p>
+        <p class="num"></p>
+        <p class="gr">τόφρα τί μοι φίλον ἔσκε μεταλλῆσαι καὶ ἐρέσθαι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вона ж бо мене вигодувала разом із Ктіменою довгошатною,</p>
+        <p class="num"></p>
+        <p class="gr">οὕνεκά μ᾽ αὐτὴ θρέψεν ἅμα Κτιμένῃ τανυπέπλῳ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">донькою своєю могутньою, наймолодшою з дітей.</p>
+        <p class="num"></p>
+        <p class="gr">θυγατέρ᾽ ἰφθίμῃ, τὴν ὁπλοτάτην τέκε παίδων·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">З нею я разом ріс, і мене вона трохи менше шанувала.</p>
+        <p class="num">365</p>
+        <p class="gr">τῇ ὁμοῦ ἐτρεφόμην, ὀλίγον δέ τί μ᾽ ἧσσον ἐτίμα.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А коли ми обоє юності жаданої досягли,</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὰρ ἐπεί ῥ᾽ ἥβην πολυήρατον ἱκόμεθ᾽ ἄμφω,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тоді її на Сам віддали і взяли викуп незліченний;</p>
+        <p class="num"></p>
+        <p class="gr">τὴν μὲν ἔπειτα Σάμηνδ᾽ ἔδοσαν καὶ μυρί᾽ ἕλοντο,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а мене вона в плащ і хітон — одежу —</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὰρ ἐμὲ χλαῖνάν τε χιτῶνά τε εἵματ᾽ ἐκείνη</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вбрала прегарно, і сандалі на ноги дала,</p>
+        <p class="num"></p>
+        <p class="gr">ἕσσασα καλὰ μάλα, ποσσὶ δ᾽ ὑποδήματα δοῦσα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і в поле послала; і серцем дуже мене любила.</p>
+        <p class="num">370</p>
+        <p class="gr">ἀγρόνδε προΐαλλε· φίλει δέ με κηρόθι μᾶλλον.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Нині ж усього того позбавлений я. Та мені боги</p>
+        <p class="num"></p>
+        <p class="gr">νῦν δ᾽ ἤδη τούτων ἐπιδεύομαι· ἀλλά μοι αὐτῷ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">діло, при якому лишаюсь, зростили: з нього і їм я, і п'ю,</p>
+        <p class="num"></p>
+        <p class="gr">ἔργον ἀέξουσιν μάκαρες θεοὶ ᾧ ἐπιμίμνω·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і поважним людям даю.</p>
+        <p class="num"></p>
+        <p class="gr">τῶν ἔφαγόν τ᾽ ἔπιόν τε καὶ αἰδοίοισιν ἔδωκα.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А від володарки — ані слова любого почути</p>
+        <p class="num"></p>
+        <p class="gr">ἐκ δ᾽ ἄρα δεσποίνης οὐ μείλιχον ἔστιν ἀκοῦσαι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">не можна, ані діла: впало-бо на дім лихо —</p>
+        <p class="num">375</p>
+        <p class="gr">οὔτ᾽ ἔπος οὔτε τι ἔργον, ἐπεὶ κακὸν ἔμπεσεν οἴκῳ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">мужі зухвалі. А слуги дуже потребують</p>
+        <p class="num"></p>
+        <p class="gr">ἄνδρες ὑπερφίαλοι· μέγα δὲ δμῶες χατέουσιν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">із володаркою говорити і про все довідуватись,</p>
+        <p class="num"></p>
+        <p class="gr">ἀντία δεσποίνης φάσθαι καὶ ἕκαστα πυθέσθαι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і їсти, і пити, а потім хоч щось у поле</p>
+        <p class="num"></p>
+        <p class="gr">καὶ φαγέμεν πιέμεν τε, ἔπειτα δὲ καί τι φέρεσθαι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">нести — те, що завжди слугам серце гріє».</p>
+        <p class="num"></p>
+        <p class="gr">ἀγρόνδ᾽, οἷά τε θυμὸν ἀεὶ δμώεσσιν ἰαίνει.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Відповідаючи, мовив йому хитромудрий Одіссей:</p>
+        <p class="num">380</p>
+        <p class="gr">τὸν δ᾽ ἀπαμειβόμενος προσέφη πολύμητις Ὀδυσσεύς·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Ну й ну! Як же ти малим, Евмею-свинопасе,</p>
+        <p class="num"></p>
+        <p class="gr">«ὢ πόποι, ὡς ἄρα τυτθὸς ἐών, Εὔμαιε συβῶτα,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">далеко зайшов від вітчизни і від батьків!</p>
+        <p class="num"></p>
+        <p class="gr">πολλὸν ἀπεπλάγχθης σῆς πατρίδος ἠδὲ τοκήων.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Але ж нумо, скажи мені і розкажи відверто:</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλ᾽ ἄγε μοι τόδε εἰπὲ καὶ ἀτρεκέως κατάλεξον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">чи зруйноване було місто широковуличне мужів,</p>
+        <p class="num"></p>
+        <p class="gr">ἠὲ διεπράθετο πτόλις ἀνδρῶν εὐρυάγυια,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">де жили батько твій і мати поважна?</p>
+        <p class="num">385</p>
+        <p class="gr">ᾗ ἔνι ναιετάασκε πατὴρ καὶ πότνια μήτηρ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Чи, коли ти при вівцях або при коровах самотній лишився,</p>
+        <p class="num"></p>
+        <p class="gr">ἦ σέ γε μουνωθέντα παρ᾽ οἴεσιν ἢ παρὰ βουσὶν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тебе мужі вороже на судна взяли й повезли</p>
+        <p class="num"></p>
+        <p class="gr">ἄνδρες δυσμενέες νηυσὶν λάβον ἠδ᾽ ἐπέρασσαν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">до дому цього мужа — і той належну ціну дав?»</p>
+        <p class="num"></p>
+        <p class="gr">τοῦδ᾽ ἀνδρὸς πρὸς δώμαθ᾽, ὁ δ᾽ ἄξιον ὦνον ἔδωκε;»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Відповів йому тоді свинопас, проводир мужів:</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ αὖτε προσέειπε συβώτης, ὄρχαμος ἀνδρῶν·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Чужинче! Коли вже ти про це питаєш і розпитуєш,</p>
+        <p class="num">390</p>
+        <p class="gr">«ξεῖν᾽, ἐπεὶ ἂρ δὴ ταῦτά μ᾽ ἀνείρεαι ἠδὲ μεταλλᾷς,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">слухай тепер мовчки і тішся, і сиди,</p>
+        <p class="num"></p>
+        <p class="gr">σιγῇ νῦν ξυνίει καὶ τέρπεο, πῖνέ τε οἶνον</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вино п'ючи. А ночі оці — незмірні:</p>
+        <p class="num"></p>
+        <p class="gr">ἥμενος. αἵδε δὲ νύκτες ἀθέσφατοι· ἔστι μὲν εὕδειν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">є коли й поспати, є коли й, слухаючи, потішитись; а тобі й не треба</p>
+        <p class="num"></p>
+        <p class="gr">ἔστι δὲ τερπομένοισιν ἀκούειν· οὐδέ τί σε χρὴ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">раніше часу лягати: багато спати — теж морока.</p>
+        <p class="num"></p>
+        <p class="gr">πρὶν ὥρη, καταλέχθαι· ἀνίη καὶ πολὺς ὕπνος.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А з інших хай кожен, кому серце і дух велять,</p>
+        <p class="num">395</p>
+        <p class="gr">τῶν δ᾽ ἄλλων ὅτινα κραδίη καὶ θυμὸς ἀνώγει,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">іде спати; а щойно зоря засвітає,</p>
+        <p class="num"></p>
+        <p class="gr">εὑδέτω ἐξελθών· ἅμα δ᾽ ἠοῖ φαινομένηφι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">хай, поснідавши, за свинями владаря йде.</p>
+        <p class="num"></p>
+        <p class="gr">δειπνήσας ἅμ᾽ ὕεσσιν ἀνακτορίῃσιν ἑπέσθω.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А ми удвох, у хижі п'ючи і частуючись,</p>
+        <p class="num"></p>
+        <p class="gr">νῶϊ δ᾽ ἐνὶ κλισίῃ πίνοντέ τε δαινυμένω τε</p>
+      </div>
+      <div class="verse">
+        <p class="ua">будемо болями своїми, згадуючи, тішитись:</p>
+        <p class="num"></p>
+        <p class="gr">κήδεσιν ἀλλήλων τερπώμεθα λευγαλέοισι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">є-бо і в болях, пізніше, для мужа втіха,</p>
+        <p class="num">400</p>
+        <p class="gr">μνωομένω· μετὰ γάρ τε καὶ ἄλγεσι τέρπεται ἀνήρ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">хто дуже багато натерпівся і багато блукав.</p>
+        <p class="num"></p>
+        <p class="gr">ὅς τις δὴ μάλα πολλὰ πάθῃ καὶ πόλλ᾽ ἐπαληθῇ.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А про це я тобі розкажу, оскільки питаєш і розпитуєш.</p>
+        <p class="num"></p>
+        <p class="gr">τοῦτο δέ τοι ἐρέω ὅ μ᾽ ἀνείρεαι ἠδὲ μεταλλᾷς.</p>
+      </div>
+    </div>
+  </section>
+  <section id="syriia">
+    <h2>Острів Сирія</h2>
+    <p class="lines-range">рядки 403–453</p>
+    <div class="poem">
+      <div class="verse">
+        <p class="ua drop">Є острів такий — Сирія зветься, якщо ти чув,</p>
+        <p class="num"></p>
+        <p class="gr">«νῆσός τις Συρίη κικλήσκεται, εἴ που ἀκούεις,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">вище Ортігії, там, де сонця повороти:</p>
+        <p class="num"></p>
+        <p class="gr">Ὀρτυγίης καθύπερθεν, ὅθι τροπαὶ ἠελίοιο,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">не надто велелюдний, але добрий —</p>
+        <p class="num">405</p>
+        <p class="gr">οὔ τι περιπληθὴς λίην τόσον, ἀλλ᾽ ἀγαθὴ μέν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">волами багатий, вівцями багатий, вином і пшеницею.</p>
+        <p class="num"></p>
+        <p class="gr">εὔβοος εὔμηλος, οἰνοπληθὴς πολύπυρος.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Голод ніколи в народ не приходить, ані недуга</p>
+        <p class="num"></p>
+        <p class="gr">πείνη δ᾽ οὔ ποτε δῆμον ἐσέρχεται, οὐδέ τις ἄλλη</p>
+      </div>
+      <div class="verse">
+        <p class="ua">інша осоружна на нещасних смертних не находить;</p>
+        <p class="num"></p>
+        <p class="gr">νοῦσος ἐπὶ στυγερὴ πέλεται δειλοῖσι βροτοῖσιν·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а коли постаріють племена людей у місті,</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλ᾽ ὅτε γηράσκωσι πόλιν κάτα φῦλ᾽ ἀνθρώπων,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">приходить Аполлон срібнолукий разом з Артемідою</p>
+        <p class="num">410</p>
+        <p class="gr">ἐλθὼν ἀργυρότοξος Ἀπόλλων Ἀρτέμιδι ξὺν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і, лагідними стрілами надійшовши, вбиває.</p>
+        <p class="num"></p>
+        <p class="gr">οἷσ᾽ ἀγανοῖσι βέλεσσιν ἐποιχόμενος κατέπεφνεν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Там два міста, і все навпіл поділено;</p>
+        <p class="num"></p>
+        <p class="gr">ἔνθα δύω πόλιες, δίχα δέ σφισι πάντα δέδασται·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а над обома владарював батько мій,</p>
+        <p class="num"></p>
+        <p class="gr">τῇσιν δ᾽ ἀμφοτέρῃσι πατὴρ ἐμὸς ἐμβασίλευε,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Ктесій Орменід, до безсмертних подібний.</p>
+        <p class="num"></p>
+        <p class="gr">Κτήσιος Ὀρμενίδης, ἐπιείκελος ἀθανάτοισιν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Там прибули мужі-фінікійці, суднами славні,</p>
+        <p class="num">415</p>
+        <p class="gr">ἔνθα δὲ Φοίνικες ναυσίκλυτοι ἤλυθον ἄνδρες,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">гризії, що незліченні цяцьки на судні чорнім везли.</p>
+        <p class="num"></p>
+        <p class="gr">τρῶκται, μυρί᾽ ἄγοντες ἀθύρματα νηῒ μελαίνῃ.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А був у батька мого в домі жінка-фінікіянка,</p>
+        <p class="num"></p>
+        <p class="gr">ἔσκε δὲ πατρὸς ἐμοῖο γυνὴ Φοίνισσ᾽ ἐνὶ οἴκῳ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">гарна, і висока, і в ділах світлих уміла.</p>
+        <p class="num"></p>
+        <p class="gr">καλή τε μεγάλη τε καὶ ἀγλαὰ ἔργα ἰδυῖα·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Її ж бо фінікійці підступні звабили:</p>
+        <p class="num"></p>
+        <p class="gr">τὴν δ᾽ ἄρα Φοίνικες πολυπαίπαλοι ἠπερόπευον.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">спершу, коли вона біля судна прала, з нею один</p>
+        <p class="num">420</p>
+        <p class="gr">πλυνούσῃ τις πρῶτα μίγη κοίλῃ παρὰ νηῒ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">з'єднався ложем і любов'ю — а це жіночий розум</p>
+        <p class="num"></p>
+        <p class="gr">εὐνῇ καὶ φιλότητι, τά τε φρένας ἠπεροπεύει</p>
+      </div>
+      <div class="verse">
+        <p class="ua">зводить, навіть коли вона добра в ділах.</p>
+        <p class="num"></p>
+        <p class="gr">θηλυτέρῃσι γυναιξί, καὶ ἥ κ᾽ εὐεργὸς ἔῃσιν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Потім він її розпитував, хто вона і звідки;</p>
+        <p class="num"></p>
+        <p class="gr">εἰρώτα δὴ ἔπειτα τίς εἴη καὶ πόθεν ἔλθοι·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а вона одразу на дім батька високоверхий вказала:</p>
+        <p class="num"></p>
+        <p class="gr">ἡ δὲ μάλ᾽ αὐτίκα πατρὸς ἐπέφραδεν ὑψερεφὲς δῶ·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Із Сідона, багатого міддю, я хвалюся бути родом,</p>
+        <p class="num">425</p>
+        <p class="gr">«ἐκ μὲν Σιδῶνος πολυχάλκου εὔχομαι εἶναι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а донька я Арібанта, багатого без міри.</p>
+        <p class="num"></p>
+        <p class="gr">κούρη δ᾽ εἴμ᾽ Ἀρύβαντος ἐγὼ ῥυδὸν ἀφνειοῖο·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Та мене викрали розбійники-тафійці,</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλά μ᾽ ἀνήρπαξαν Τάφιοι ληΐστορες ἄνδρες</p>
+      </div>
+      <div class="verse">
+        <p class="ua">як я з поля йшла, і, сюди привізши,</p>
+        <p class="num"></p>
+        <p class="gr">ἀγρόθεν ἐρχομένην, πέρασαν δέ με δεῦρ᾽ ἀγαγόντες</p>
+      </div>
+      <div class="verse">
+        <p class="ua">до дому цього мужа продали — і той належну ціну дав».</p>
+        <p class="num"></p>
+        <p class="gr">τοῦδ᾽ ἀνδρὸς πρὸς δώμαθ᾽· ὁ δ᾽ ἄξιον ὦνον ἔδωκε.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Відповів їй муж, що потай із нею з'єднався:</p>
+        <p class="num">430</p>
+        <p class="gr">τὴν δ᾽ αὖτε προσέειπεν ἀνήρ, ὃς ἐμίσγετο λάθρη·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«То чи не пішла б ти нині з нами додому,</p>
+        <p class="num"></p>
+        <p class="gr">«ἦ ῥά κε νῦν πάλιν αὖτις ἅμ᾽ ἡμῖν οἴκαδ᾽ ἕποιο,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">щоб дім батька й матері високоверхий побачити</p>
+        <p class="num"></p>
+        <p class="gr">ὄφρα ἴδῃ πατρὸς καὶ μητέρος ὑψερεφὲς δῶ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і їх самих? Живі-бо вони ще, і багатими зовуться».</p>
+        <p class="num"></p>
+        <p class="gr">αὐτούς τ᾽; ἦ γὰρ ἔτ᾽ εἰσὶ καὶ ἀφνειοὶ καλέονται.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Відповідаючи, мовила йому жінка:</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ αὖτε προσέειπε γυνὴ καὶ ἀμείβετο μύθῳ·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Хай і так буде — коли б ви, моряки, мені</p>
+        <p class="num">435</p>
+        <p class="gr">«εἴη κεν καὶ τοῦτ᾽, εἴ μοι ἐθέλοιτέ γε, ναῦται,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">клятвою поклялись відвезти мене додому неушкодженою».</p>
+        <p class="num"></p>
+        <p class="gr">ὅρκῳ πιστωθῆναι ἀπήμονά μ᾽ οἴκαδ᾽ ἀπάξειν.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Так вона мовила. І всі вони поклялись, як вона веліла.</p>
+        <p class="num"></p>
+        <p class="gr">ὣς ἔφαθ᾽, οἱ δ᾽ ἄρα πάντες ἀπώμνυον ὡς ἐκέλευεν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А коли поклялись і звершили ту клятву,</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὰρ ἐπεί ῥ᾽ ὄμοσάν τε τελεύτησάν τε τὸν ὅρκον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">знов до них промовила жінка і мовила слово:</p>
+        <p class="num"></p>
+        <p class="gr">τοῖς δ᾽ αὖτις μετέειπε γυνὴ καὶ ἀμείβετο μύθῳ·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Мовчіть тепер, і хай ніхто до мене словом</p>
+        <p class="num">440</p>
+        <p class="gr">«σιγῇ νῦν, μή τίς με προσαυδάτω ἐπέεσσιν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">не озветься, як стрінеться, — ані на вулиці,</p>
+        <p class="num"></p>
+        <p class="gr">ὑμετέρων ἑτάρων, ξυμβλήμενος ἢ ἐν ἀγυιῇ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">ані коло джерела: щоб хтось, до дому пішовши,</p>
+        <p class="num"></p>
+        <p class="gr">ἤ που ἐπὶ κρήνῃ· μή τις ποτὶ δῶμα γέροντι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">старому не сказав; а той, запідозривши,</p>
+        <p class="num"></p>
+        <p class="gr">ἐλθὼν ἐξείπῃ, ὁ δ᾽ ὀϊσάμενος καταδήσῃ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">зв'язав би мене путами тяжкими, а вам замислив би загибель.</p>
+        <p class="num"></p>
+        <p class="gr">δεσμῷ ἐν ἀργαλέῳ, ὑμῖν δ᾽ ἐπιφράσσετ᾽ ὄλεθρον.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Тримайте ж слово в думці і купівлю свою кінчайте.</p>
+        <p class="num">445</p>
+        <p class="gr">ἀλλ᾽ ἔχετ᾽ ἐν φρεσὶ μῦθον, ἐπείγετε δ᾽ ὦνον ὁδαίων.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А коли вже судно наповниться прожитком,</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλ᾽ ὅτε κεν δὴ νηῦς πλείη βιότοιο γένηται,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тоді хай швидко вість до мене в покої прийде:</p>
+        <p class="num"></p>
+        <p class="gr">ἀγγελίη μοι ἔπειτα θοῶς ἐς δώμαθ᾽ ἱκέσθω·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">принесу-бо я й золота — скільки під руку трапиться;</p>
+        <p class="num"></p>
+        <p class="gr">οἴσω γὰρ καὶ χρυσόν, ὅτις χ᾽ ὑποχείριος ἔλθῃ·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">та й іще одну плату радо дала б я:</p>
+        <p class="num"></p>
+        <p class="gr">ἄλλο δέ κεν καὶ νῆος ἐέλδομαι ἦρα φέρεσθαι.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">хлопчика-бо я в покоях виховую — мужа того,</p>
+        <p class="num">450</p>
+        <p class="gr">παῖδα γὰρ ἀνδρὸς ἑῆος ἐνὶ μεγάροις ἀτιτάλλω,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">такого кмітливого, що вже й надвір за мною вибігає.</p>
+        <p class="num"></p>
+        <p class="gr">κερδαλέον δὴ τοῖον, ἅμα τροχόωντα θύραζε·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Його б я на судно привела, а він би вам ціну велику</p>
+        <p class="num"></p>
+        <p class="gr">τόν κεν ἄγοιμ᾽ ἐπὶ νηός, ὁ δ᾽ ὑμῖν μυρίον ὦνον</p>
+      </div>
+      <div class="verse">
+        <p class="ua">приніс — де б ви його не продали чужомовним людям».</p>
+        <p class="num"></p>
+        <p class="gr">ἄλκοι, ὅπῃ περάσητε κατ᾽ ἀλλοθρόους ἀνθρώπους.»</p>
+      </div>
+    </div>
+  </section>
+  <section id="vykradennia">
+    <h2>Викрадення</h2>
+    <p class="lines-range">рядки 454–495</p>
+    <div class="poem">
+      <div class="verse">
+        <p class="ua drop">Так промовивши, пішла вона до дому прекрасного,</p>
+        <p class="num"></p>
+        <p class="gr">ἡ μὲν ἄρ᾽ ὣς εἰποῦσ᾽ ἀπέβη πρὸς δώματα καλά,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а вони, лишившись у нас, цілий рік</p>
+        <p class="num">455</p>
+        <p class="gr">οἱ δ᾽ ἐνιαυτὸν ἅπαντα παρ᾽ ἡμῖν αὖθι μένοντες</p>
+      </div>
+      <div class="verse">
+        <p class="ua">судно глибоке добром численним наповнювали.</p>
+        <p class="num"></p>
+        <p class="gr">ἐν νηῒ γλαφυρῇ βίοτον πολὺν ἐμπολόωντο.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А коли вже судно було повне — пливти їм час, —</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλ᾽ ὅτε δὴ κοίλη νηῦς ἤχθετο τοῖσι νέεσθαι,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тоді послали вісника — жінці сказати.</p>
+        <p class="num"></p>
+        <p class="gr">καὶ τότ᾽ ἄρ᾽ ἄγγελον ἧκαν, ὃς ἀγγείλειε γυναικί.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Прийшов до дому батька мого муж багатознаючий,</p>
+        <p class="num"></p>
+        <p class="gr">ἤλυθ᾽ ἀνὴρ πολύιδρις ἐμοῦ πρὸς δώματα πατρὸς</p>
+      </div>
+      <div class="verse">
+        <p class="ua">несучи намисто золоте, бурштином нанизане;</p>
+        <p class="num">460</p>
+        <p class="gr">χρύσεον ὅρμον ἔχων, μετὰ δ᾽ ἠλέκτροισιν ἔερτο.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а служниці в покоях і мати поважна</p>
+        <p class="num"></p>
+        <p class="gr">τὸν μὲν ἄρ᾽ ἐν μεγάρῳ δμῳαὶ καὶ πότνια μήτηρ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">руками його оглядали і очима дивились,</p>
+        <p class="num"></p>
+        <p class="gr">χερσίν τ᾽ ἀμφαφόωντο καὶ ὀφθαλμοῖσιν ὁρῶντο,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">ціну обіцяючи. А він їй мовчки кивнув.</p>
+        <p class="num"></p>
+        <p class="gr">ὦνον ὑπισχόμεναι· ὁ δὲ τῇ κατένευσε σιωπῇ.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">І, кивнувши, пішов назад до судна глибокого,</p>
+        <p class="num"></p>
+        <p class="gr">ἦ τοι ὁ καννεύσας κοίλην ἐπὶ νῆα βεβήκει,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а вона, взявши мене за руку, вивела з дому.</p>
+        <p class="num">465</p>
+        <p class="gr">ἡ δ᾽ ἐμὲ χειρὸς ἑλοῦσα δόμων ἐξῆγε θύραζε.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Знайшла в передсінку келихи і столи</p>
+        <p class="num"></p>
+        <p class="gr">εὗρε δ᾽ ἐνὶ προδόμῳ ἠμὲν δέπα ἠδὲ τραπέζας</p>
+      </div>
+      <div class="verse">
+        <p class="ua">мужів, що бенкетували при батькові моїм.</p>
+        <p class="num"></p>
+        <p class="gr">ἀνδρῶν δαιτυμόνων, οἵ μευ πατέρ᾽ ἀμφεπένοντο.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Ті на збори і на раду народу пішли,</p>
+        <p class="num"></p>
+        <p class="gr">οἱ μὲν ἄρ᾽ ἐς θῶκον πρόμολον δήμοιό τε φῆμιν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а вона три келихи, схопивши, за пазуху сховала</p>
+        <p class="num"></p>
+        <p class="gr">ἡ δ᾽ αἶψα τρί᾽ ἄλεισα κατακρύψασ᾽ ὑπὸ κόλπῳ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і винесла; а я, у нерозважності, за нею йшов.</p>
+        <p class="num">470</p>
+        <p class="gr">ἔκφερεν· αὐτὰρ ἐγὼν ἑπόμην ἀεσιφροσύνῃσι.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Сіло сонце, і тінями вкрились усі дороги;</p>
+        <p class="num"></p>
+        <p class="gr">δύσετό τ᾽ ἠέλιος, σκιόωντό τε πᾶσαι ἀγυιαί·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і ми, поспішаючи, до гавані славної прийшли,</p>
+        <p class="num"></p>
+        <p class="gr">ἡμεῖς δ᾽ ἐς λιμένα κλυτὸν ἤλθομεν ὦκα κιόντες,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">де було судно швидкоплинне мужів-фінікійців.</p>
+        <p class="num"></p>
+        <p class="gr">ἔνθ᾽ ἄρα Φοινίκων ἀνδρῶν ἦν ὠκύαλος νηῦς.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Вони, зійшовши, попливли вологими шляхами,</p>
+        <p class="num"></p>
+        <p class="gr">οἱ μὲν ἔπειτ᾽ ἀναβάντες ἐπέπλεον ὑγρὰ κέλευθα,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">нас узявши; і послав вітер попутний Зевс.</p>
+        <p class="num">475</p>
+        <p class="gr">νὼ ἀναβησάμενοι· ἐπὶ δὲ Ζεὺς οὖρον ἴαλλεν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Шість днів ми пливли однаково — і ночі, і дні;</p>
+        <p class="num"></p>
+        <p class="gr">ἑξῆμαρ μὲν ὁμῶς πλέομεν νύκτας τε καὶ ἦμαρ·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а коли сьомий день наклав Зевс Кроніон,</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλ᾽ ὅτε δὴ ἕβδομον ἦμαρ ἐπὶ Ζεὺς θῆκε Κρονίων,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тоді жінку вразила Артеміда стрілолюбна:</p>
+        <p class="num"></p>
+        <p class="gr">τὴν μὲν ἔπειτα γυναῖκα βάλ᾽ Ἄρτεμις ἰοχέαιρα,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">як чайка морська, шубовснула вона в трюм.</p>
+        <p class="num"></p>
+        <p class="gr">ἄντλῳ δ᾽ ἐνδούπησε πεσοῦσ᾽ ὡς εἰναλίη κήξ.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">І викинули її — рибам і тюленям на поживу,</p>
+        <p class="num">480</p>
+        <p class="gr">καὶ τὴν μὲν φώκῃσι καὶ ἰχθύσι κύρμα γενέσθαι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а я лишився, тяжко засмучений серцем.</p>
+        <p class="num"></p>
+        <p class="gr">ἔκβαλον· αὐτὰρ ἐγὼ λιπόμην ἀκαχήμενος ἦτορ·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Нас же вітер і вода до Ітаки пригнали —</p>
+        <p class="num"></p>
+        <p class="gr">τοὺς δ᾽ Ἰθάκῃ ἐπέλασσε φέρων ἄνεμός τε καὶ ὕδωρ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">там мене Лаерт купив за власні статки.</p>
+        <p class="num"></p>
+        <p class="gr">ἔνθα με Λαέρτης πρίατο κτεάτεσσιν ἑοῖσιν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Отак я цю землю на власні очі побачив».</p>
+        <p class="num"></p>
+        <p class="gr">οὕτω τήνδε τε γαῖαν ἐγὼν ἴδον ὀφθαλμοῖσι.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Відповідаючи, мовив йому Одіссей, паросток Зевсів:</p>
+        <p class="num">485</p>
+        <p class="gr">τὸν δ᾽ αὖ διογενὴς Ὀδυσεὺς ἠμείβετο μύθῳ·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Евмею! Дуже ти мені дух у грудях зворушив,</p>
+        <p class="num"></p>
+        <p class="gr">«Εὔμαι᾽, ἦ μάλα δή μοι ἐνὶ φρεσὶ θυμὸν ὄρινας</p>
+      </div>
+      <div class="verse">
+        <p class="ua">оце все розповівши — скільки лих ти в серці натерпівся.</p>
+        <p class="num"></p>
+        <p class="gr">ταῦτα ἕκαστα λέγων, ὅσα δὴ πάθες ἄλγεα θυμῷ.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Та поруч із лихом тобі Зевс і добро поклав:</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλ᾽ ἦ τοι σοὶ μὲν παρὰ καὶ κακῷ ἐσθλὸν ἔθηκε</p>
+      </div>
+      <div class="verse">
+        <p class="ua">бо, багато натерпівшись, ти дому мужа лагідного</p>
+        <p class="num"></p>
+        <p class="gr">Ζεύς, ἐπεὶ ἀνδρὸς δώματ᾽ ἀφίκεο πολλὰ μογήσας</p>
+      </div>
+      <div class="verse">
+        <p class="ua">досяг — а він дбайливо їсти й пити</p>
+        <p class="num">490</p>
+        <p class="gr">ἠπίου, ὃς δή τοι παρέχει βρῶσίν τε πόσιν τε</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тобі дає; і живеш ти добре. А я оце</p>
+        <p class="num"></p>
+        <p class="gr">ἐνδυκέως, ζώεις δ᾽ ἀγαθὸν βίον· αὐτὰρ ἐγώ γε</p>
+      </div>
+      <div class="verse">
+        <p class="ua">прийшов, багато міст людських обійшовши».</p>
+        <p class="num"></p>
+        <p class="gr">πολλὰ βροτῶν ἐπὶ ἄστε᾽ ἀλώμενος ἐνθάδ᾽ ἱκάνω.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Отак вони одне до одного промовляли;</p>
+        <p class="num"></p>
+        <p class="gr">ὣς οἱ μὲν τοιαῦτα πρὸς ἀλλήλους ἀγόρευον,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а спали недовго — зовсім мало: скоро-бо</p>
+        <p class="num"></p>
+        <p class="gr">κακκείοντε δ᾽ ἔπειτα μινύνθά περ, οὔ τι μάλα δήν·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">прийшла Зоря прекраснопрестольна.</p>
+        <p class="num">495</p>
+        <p class="gr">αἶψα γὰρ Ἠὼς ἦλθεν ἐΰθρονος.</p>
+      </div>
+    </div>
+  </section>
+  <section id="vysadka">
+    <h2>Висадка</h2>
+    <p class="lines-range">рядки 496–524</p>
+    <div class="poem">
+      <div class="verse">
+        <p class="ua drop">А супутці Телемахові при землі вітрила згорнули і щоглу швидко зняли,</p>
+        <p class="num"></p>
+        <p class="gr">οἱ δ᾽ ἐπὶ χέρσου Τηλεμάχου ἕταροι λύον ἱστία, κὰδ δ᾽ ἕλον ἱστὸν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і веслами погнали судно до стоянки.</p>
+        <p class="num"></p>
+        <p class="gr">καρπαλίμως, τὴν δ᾽ εἰς ὅρμον προέρεσσαν ἐρετμοῖς·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Кинули котвяні камені і причали зв'язали,</p>
+        <p class="num"></p>
+        <p class="gr">ἐκ δ᾽ εὐνὰς ἔβαλον, κατὰ δὲ πρυμνήσι᾽ ἔδησαν·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">самі ж зійшли на берег моря,</p>
+        <p class="num"></p>
+        <p class="gr">ἐκ δὲ καὶ αὐτοὶ βαῖνον ἐπὶ ῥηγμῖνι θαλάσσης,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і обід зладили, і вино іскристе змішали.</p>
+        <p class="num">500</p>
+        <p class="gr">δεῖπνόν τ᾽ ἐντύνοντο κερῶντό τε αἴθοπα οἶνον.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А як жагу до пиття і їжі вдовольнили,</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὰρ ἐπεὶ πόσιος καὶ ἐδητύος ἐξ ἔρον ἕντο,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тоді між ними розважливий Телемах почав говорити:</p>
+        <p class="num"></p>
+        <p class="gr">τοῖσι δὲ Τηλέμαχος πεπνυμένος ἤρχετο μύθων·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Ви тепер до міста женіть судно чорне,</p>
+        <p class="num"></p>
+        <p class="gr">«ὑμεῖς μὲν νῦν ἄστυδ᾽ ἐλαύνετε νῆα μέλαιναν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а я до полів піду і до пастухів;</p>
+        <p class="num"></p>
+        <p class="gr">αὐτὰρ ἐγὼν ἀγροὺς ἐπιείσομαι ἠδὲ βοτῆρας·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а ввечері, наділи свої оглянувши, до міста зійду.</p>
+        <p class="num">505</p>
+        <p class="gr">ἑσπέριος δ᾽ εἰς ἄστυ ἰδὼν ἐμὰ ἔργα κάτειμι.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А вранці за дорогу вам частування виставлю —</p>
+        <p class="num"></p>
+        <p class="gr">ἠῶθεν δέ κεν ὔμμιν ὁδοιπόριον παραθείμην,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">учту добру: м'ясо і вино медовосолодке».</p>
+        <p class="num"></p>
+        <p class="gr">δαῖτ᾽ ἀγαθὴν κρειῶν τε καὶ οἴνου ἡδυπότοιο.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Тоді до нього промовив Теоклімен боговидий:</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ αὖτε προσέειπε Θεοκλύμενος θεοειδής·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«А я куди, дитино люба, піду? До чийого дому</p>
+        <p class="num"></p>
+        <p class="gr">«πῇ γὰρ ἐγώ, φίλε τέκνον, ἴω; τεῦ δώμαθ᾽ ἵκωμαι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">із мужів, що на Ітаці кам'янистій владарюють?</p>
+        <p class="num">510</p>
+        <p class="gr">ἀνδρῶν, οἳ κραναὴν Ἰθάκην κάτα κοιρανέουσιν;</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Чи просто до матері твоєї і до твого дому?»</p>
+        <p class="num"></p>
+        <p class="gr">ἦ ἰθὺς σῆς μητρὸς ἴω καὶ σοῖο δόμοιο;»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Йому ж розважливий Телемах відповів:</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ αὖ Τηλέμαχος πεπνυμένος ἀντίον ηὔδα·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«За інших часів я б і до нашого дому велів тобі</p>
+        <p class="num"></p>
+        <p class="gr">«ἄλλως μέν σ᾽ ἂν ἐγώ γε καὶ ἡμέτερόνδε κελοίμην</p>
+      </div>
+      <div class="verse">
+        <p class="ua">йти: гостинності-бо не бракує. Та тобі ж</p>
+        <p class="num"></p>
+        <p class="gr">ἔρχεσθ᾽· οὐ γάρ τι ξενίων ποθή· ἀλλὰ σοὶ αὐτῷ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">буде гірше, бо мене там не буде, а мати</p>
+        <p class="num">515</p>
+        <p class="gr">χεῖρον, ἐπεί τοι ἐγὼ μὲν ἀπέσσομαι, οὐδέ σε μήτηρ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тебе не побачить: не часто-бо вона перед женихами</p>
+        <p class="num"></p>
+        <p class="gr">ὄψεται· οὐ μὲν γάρ τι θαμὰ μνηστῆρσ᾽ ἐνὶ οἴκῳ</p>
+      </div>
+      <div class="verse">
+        <p class="ua">в домі з'являється, а ткацтвом займається нагорі.</p>
+        <p class="num"></p>
+        <p class="gr">φαίνεται, ἀλλ᾽ ἀπὸ τῶν ὑπερωΐῳ ἱστὸν ὑφαίνει.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Але іншого мужа тобі назву, до якого підеш:</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλά τοι ἄλλον φῶτα πιφαύσκομαι ὅν κεν ἵκοιο,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Еврімаха, славного сина Поліба розважливого,</p>
+        <p class="num"></p>
+        <p class="gr">Εὐρύμαχον, Πολύβοιο δαΐφρονος ἀγλαὸν υἱόν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">що його нині, як бога, шанують ітакійці:</p>
+        <p class="num">520</p>
+        <p class="gr">τὸν νῦν ἶσα θεῷ Ἰθακήσιοι εἰσορόωσι·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">він-бо і найкращий муж, і найбільше прагне</p>
+        <p class="num"></p>
+        <p class="gr">καὶ γὰρ πολλὸν ἄριστος ἀνήρ, μέμονέν τε μάλιστα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">матір мою пошлюбити і шану Одіссеєву мати.</p>
+        <p class="num"></p>
+        <p class="gr">μητέρ᾽ ἐμὴν γαμέειν καὶ Ὀδυσσῆος γέρας ἕξειν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Та це ж бо Зевс олімпійський знає, що в ефірі живе:</p>
+        <p class="num"></p>
+        <p class="gr">ἀλλὰ τά γε Ζεὺς οἶδεν Ὀλύμπιος, αἰθέρι ναίων,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">чи не звершить він їм раніше весілля день чорний».</p>
+        <p class="num"></p>
+        <p class="gr">εἴ κέ σφι πρὸ γάμοιο τελευτήσει κακὸν ἦμαρ.»</p>
+      </div>
+    </div>
+  </section>
+  <section id="yastrub">
+    <h2>Яструб із голубом</h2>
+    <p class="lines-range">рядки 525–557</p>
+    <div class="poem">
+      <div class="verse">
+        <p class="ua drop">Щойно він це сказав, як праворуч птах пролетів —</p>
+        <p class="num">525</p>
+        <p class="gr">ὣς ἄρα οἱ εἰπόντι ἐπέπτατο δεξιὸς ὄρνις,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">яструб, Аполлона прудкий вісник; у пазурах</p>
+        <p class="num"></p>
+        <p class="gr">κίρκος, Ἀπόλλωνος ταχὺς ἄγγελος· ἐν δὲ πόδεσσι</p>
+      </div>
+      <div class="verse">
+        <p class="ua">голуба тримав і скубав, і пір'я сипалось</p>
+        <p class="num"></p>
+        <p class="gr">τίλλε πέλειαν ἔχων, κατὰ δὲ πτερὰ χεῦεν ἔραζε</p>
+      </div>
+      <div class="verse">
+        <p class="ua">додолу — між судном і самим Телемахом.</p>
+        <p class="num"></p>
+        <p class="gr">μεσσηγὺς νηός τε καὶ αὐτοῦ Τηλεμάχοιο.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Тоді Теоклімен, покликавши його осторонь від супутців,</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δὲ Θεοκλύμενος ἑτάρων ἀπονόσφι καλέσσας</p>
+      </div>
+      <div class="verse">
+        <p class="ua">стиснув йому руку, назвав на ім'я і мовив:</p>
+        <p class="num">530</p>
+        <p class="gr">ἔν τ᾽ ἄρα οἱ φῦ χειρὶ ἔπος τ᾽ ἔφατ᾽ ἔκ τ᾽ ὀνόμαζε·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Телемаху! Не без бога праворуч птах пролетів:</p>
+        <p class="num"></p>
+        <p class="gr">«Τηλέμαχ᾽, οὔ τοι ἄνευ θεοῦ ἔπτατο δεξιὸς ὄρνις·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">я-бо, в лице глянувши, віщим його впізнав.</p>
+        <p class="num"></p>
+        <p class="gr">ἔγνων γάρ μιν ἐσάντα ἰδὼν οἰωνὸν ἐόντα.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Немає роду царственішого за ваш</p>
+        <p class="num"></p>
+        <p class="gr">ὑμετέρου δ᾽ οὐκ ἔστι γένευς βασιλεύτερον ἄλλο</p>
+      </div>
+      <div class="verse">
+        <p class="ua">у краю Ітаки: ви завжди будете могутні».</p>
+        <p class="num"></p>
+        <p class="gr">ἐν δήμῳ Ἰθάκης, ἀλλ᾽ ὑμεῖς καρτεροὶ αἰεί.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Йому ж розважливий Телемах відповів:</p>
+        <p class="num">535</p>
+        <p class="gr">τὸν δ᾽ αὖ Τηλέμαχος πεπνυμένος ἀντίον ηὔδα·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Хай так, чужинче, це слово звершиться! Тоді б ти швидко</p>
+        <p class="num"></p>
+        <p class="gr">«αἲ γὰρ τοῦτο, ξεῖνε, ἔπος τετελεσμένον εἴη·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">приязнь мою і дари численні пізнав —</p>
+        <p class="num"></p>
+        <p class="gr">τῷ κε τάχα γνοίης φιλότητά τε πολλά τε δῶρα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">так, що кожен, стрівши тебе, назвав би щасливим».</p>
+        <p class="num"></p>
+        <p class="gr">ἐξ ἐμεῦ, ὡς ἄν τίς σε συναντόμενος μακαρίζοι.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">І мовив він до Пірея, вірного супутця:</p>
+        <p class="num"></p>
+        <p class="gr">ἦ καὶ Πείραιον προσεφώνεε, πιστὸν ἑταῖρον·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Піреє Клітіде! Ти й в іншому мене найбільше</p>
+        <p class="num">540</p>
+        <p class="gr">«Πείραιε Κλυτίδη, σὺ δέ μοι τά περ ἄλλα μάλιστα</p>
+      </div>
+      <div class="verse">
+        <p class="ua">слухався з супутців, що зі мною до Пілоса пливли, —</p>
+        <p class="num"></p>
+        <p class="gr">πείθῃ ἐμῶν ἑτάρων, οἵ μοι Πύλον εἰς ἅμ᾽ ἕποντο·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">тож і нині, прошу, візьми цього гостя до свого дому</p>
+        <p class="num"></p>
+        <p class="gr">καὶ νῦν μοι τὸν ξεῖνον ἄγων ἐν δώμασι σοῖσιν</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і дбайливо гости й шануй, поки я прийду».</p>
+        <p class="num"></p>
+        <p class="gr">ἐνδυκέως φιλέειν καὶ τιέμεν, εἰς ὅ κεν ἔλθω.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Відповідаючи, мовив йому Пірей, списом славний:</p>
+        <p class="num"></p>
+        <p class="gr">τὸν δ᾽ αὖ Πείραιος δουρικλυτὸς ἀντίον ηὔδα·</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">«Телемаху! Хоч би й довго ти тут лишався,</p>
+        <p class="num">545</p>
+        <p class="gr">«Τηλέμαχ᾽, εἰ γάρ κεν σὺ πολὺν χρόνον ἐνθάδε μίμνοις,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">я його гостюватиму — і гостинності не забракне».</p>
+        <p class="num"></p>
+        <p class="gr">τόνδε τ᾽ ἐγὼ κομιῶ, ξενίων δέ οἱ οὐ ποθὴ ἔσται.»</p>
+      </div>
+      <div class="stanza-break"></div>
+      <div class="verse">
+        <p class="ua">Так промовивши, зійшов на судно і велів супутцям</p>
+        <p class="num"></p>
+        <p class="gr">ὣς εἰπὼν ἐπὶ νηὸς ἔβη, ἐκέλευσε δ᾽ ἑταίρους</p>
+      </div>
+      <div class="verse">
+        <p class="ua">самим сходити і відв'язати причали.</p>
+        <p class="num"></p>
+        <p class="gr">αὐτούς τ᾽ ἀμβαίνειν ἀνά τε πρυμνήσια λῦσαι.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Вони зійшли одразу і сіли при кочетах.</p>
+        <p class="num"></p>
+        <p class="gr">οἱ δ᾽ αἶψ᾽ εἴσβαινον καὶ ἐπὶ κληῖσι καθῖζον.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">А Телемах під ноги сандалі прегарні підв'язав</p>
+        <p class="num">550</p>
+        <p class="gr">Τηλέμαχος δ᾽ ὑπὸ ποσσὶν ἐδήσατο καλὰ πέδιλα,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і взяв списа міцного, гострою міддю окутого,</p>
+        <p class="num"></p>
+        <p class="gr">εἵλετο δ᾽ ἄλκιμον ἔγχος, ἀκαχμένον ὀξέϊ χαλκῷ,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">із помосту судна. А ті причали відв'язали</p>
+        <p class="num"></p>
+        <p class="gr">νηὸς ἀπ᾽ ἰκριόφιν· τοὶ δὲ πρυμνήσι᾽ ἔλυσαν.</p>
+      </div>
+      <div class="verse">
+        <p class="ua">і, відчаливши, попливли до міста, як велів</p>
+        <p class="num"></p>
+        <p class="gr">οἱ μὲν ἀνώσαντες πλέον ἐς πόλιν, ὡς ἐκέλευσε</p>
+      </div>
+      <div class="verse">
+        <p class="ua">Телемах, любий син Одіссея божистого;</p>
+        <p class="num"></p>
+        <p class="gr">Τηλέμαχος, φίλος υἱὸς Ὀδυσσῆος θείοιο·</p>
+      </div>
+      <div class="verse">
+        <p class="ua">а його ноги швидко несли, аж поки дійшов він до двору,</p>
+        <p class="num">555</p>
+        <p class="gr">τὸν δ᾽ ὦκα προβιβάντα πόδες φέρον, ὄφρ᾽ ἵκετ᾽ αὐλήν,</p>
+      </div>
+      <div class="verse">
+        <p class="ua">де були свині незліченні, а при них ночував</p>
+        <p class="num"></p>
+        <p class="gr">ἔνθα οἱ ἦσαν ὕες μάλα μυρίαι, ᾗσι συβώτης</p>
+      </div>
+      <div class="verse">
+        <p class="ua">свинопас дбайливий — до владарів своїх лагідний.</p>
+        <p class="num"></p>
+        <p class="gr">ἐσθλὸς ἐὼν ἐνίαυεν, ἀνάκτεσιν ἤπια εἰδώς.</p>
+      </div>
+    </div>
+  </section>
+  <p class="coming">П'ятнадцяту пісню завершено — 557 рядків. Далі — Пісня XVI: батько і син.</p>
+
+  <nav class="booknav" aria-label="Пісні">
+    <a href="pisnia-14.html">← Пісня XIV</a>
+    <a href="index.html">Зміст</a>
+    <a href="pisnia-16.html">Пісня XVI →</a>
+  </nav>
+</main>
+
+<nav class="pagenav bottom" aria-label="Розділи (внизу)">
+  <button class="navarrow nav-prev" aria-label="Попередній розділ">←</button>
+  <select class="chapselect" aria-label="Перейти до розділу">
+    <option value="budyt">Афіна будить Телемаха</option>
+    <option value="proshchannia15">Прощання з Менелаєм</option>
+    <option value="peplos">Пеплос Єлени</option>
+    <option value="orel">Орел із гускою</option>
+    <option value="obkhid_pilosa">Обхід Пілоса</option>
+    <option value="feoklimen">Теоклімен</option>
+    <option value="na_bort">На борт</option>
+    <option value="do_mista">Піду до міста</option>
+    <option value="laert_antikleia">Лаерт і Антіклея</option>
+    <option value="syriia">Острів Сирія</option>
+    <option value="vykradennia">Викрадення</option>
+    <option value="vysadka">Висадка</option>
+    <option value="yastrub">Яструб із голубом</option>
+  </select>
+  <button class="navarrow nav-next" aria-label="Наступний розділ">→</button>
+</nav>
+
+<div class="fabs">
+  <button class="fab" id="fabUp" aria-label="Догори">↑</button>
+  <button class="fab" id="fabDown" aria-label="Додолу">↓</button>
+</div>
+
+<div style="padding:2.5rem 0;background:var(--papyrus)"><div class="meander" role="presentation"></div></div>
+
+<footer>
+  <p class="fgreek">οἶνοψ πόντος — винно-темне море</p>
+  <p>Переклад з давньогрецької: Hardex, 2026.</p>
+  <p>Оригінальний текст Гомера — у суспільному надбанні.</p>
+</footer>
+
+<script>
+  const btn = document.getElementById('grToggle');
+  const content = document.getElementById('content');
+  const POS_KEY = 'odysseia-pos-p15';
+  const GR_KEY = 'odysseia-greek';
+
+  try { localStorage.setItem('odysseia-last', location.pathname.split('/').pop() || 'index.html'); } catch(e){}
+
+  function setGreek(on){
+    content.classList.toggle('show-greek', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? 'Сховати оригінал' : 'Показати оригінал';
+  }
+  btn.addEventListener('click', () => {
+    const on = !content.classList.contains('show-greek');
+    setGreek(on);
+    try { localStorage.setItem(GR_KEY, on ? '1' : '0'); } catch(e){}
+  });
+
+  document.getElementById('fabUp').addEventListener('click', () =>
+    window.scrollTo({top:0, behavior:'smooth'}));
+  document.getElementById('fabDown').addEventListener('click', () =>
+    window.scrollTo({top:document.documentElement.scrollHeight, behavior:'smooth'}));
+
+  const sections = Array.from(document.querySelectorAll('main section'));
+  const selects = Array.from(document.querySelectorAll('.chapselect'));
+  const prevBtns = Array.from(document.querySelectorAll('.nav-prev'));
+  const nextBtns = Array.from(document.querySelectorAll('.nav-next'));
+
+  function currentIndex(){
+    const mark = window.scrollY + window.innerHeight * 0.3;
+    let idx = 0;
+    sections.forEach((s, i) => { if (s.offsetTop <= mark) idx = i; });
+    return idx;
+  }
+  function goTo(i){
+    if (i < 0 || i >= sections.length) return;
+    sections[i].scrollIntoView({behavior:'smooth'});
+  }
+  function syncNav(){
+    const i = currentIndex();
+    selects.forEach(s => s.value = sections[i].id);
+    prevBtns.forEach(b => b.disabled = (i === 0));
+    nextBtns.forEach(b => b.disabled = (i === sections.length - 1));
+  }
+  prevBtns.forEach(b => b.addEventListener('click', () => goTo(currentIndex() - 1)));
+  nextBtns.forEach(b => b.addEventListener('click', () => goTo(currentIndex() + 1)));
+  selects.forEach(s => s.addEventListener('change', () => {
+    const el = document.getElementById(s.value);
+    if (el) el.scrollIntoView({behavior:'smooth'});
+  }));
+
+  window.addEventListener('load', () => {
+    try {
+      if (localStorage.getItem(GR_KEY) === '1') setGreek(true);
+      const pos = localStorage.getItem(POS_KEY);
+      if (pos) window.scrollTo(0, parseInt(pos, 10) || 0);
+    } catch(e){}
+    syncNav();
+  });
+
+  let saveTimer;
+  window.addEventListener('scroll', () => {
+    syncNav();
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try { localStorage.setItem(POS_KEY, String(window.scrollY)); } catch(e){}
+    }, 200);
+  }, {passive:true});
+</script>
+
+</body>
+</html>
